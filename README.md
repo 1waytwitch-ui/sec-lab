@@ -6,7 +6,7 @@
 
 **Windows x64 · Local first · MIT · v1.0.0-rc.2**
 
-SEC LAB is a French-language desktop application that helps you review Windows protections, installed software and potential vulnerabilities before sensitive work. This unsigned candidate is intended for evaluation. Public distribution is pending approval.
+SEC LAB is a French-language desktop application that helps you review Windows protections, installed software and potential vulnerabilities before sensitive work. This unsigned candidate is intended for evaluation. RC.2 is available as a public prerelease.
 
 Use the four Vulnerabilities counters to filter confirmed CVEs, pending reviews, scoped exclusions and unevaluated products. Expand details to copy an official link. Visual C++ package and DLL evidence is separated by architecture. A version match alone never confirms a CVE.
 
@@ -28,7 +28,7 @@ CVE coverage is partial. No independent audit or digital signature is available.
 
 ## Evaluate the candidate
 
-The [planned release](https://github.com/1waytwitch-ui/sec-lab/releases/tag/v1.0.0-rc.2) and [future site](https://1waytwitch-ui.github.io/sec-lab/) may be unavailable. Verify SHA-256 against a separately trusted manifest before opening a file. Extract the full portable ZIP in a private local folder. Run SEC-LAB.exe as a standard user on Windows 11 x64 with Windows PowerShell 5.1 and .NET Framework 4.8 or later. Use `--portable` to keep data next to the executable. Setup installs the same executable and LICENSE for the current user.
+The [release page](https://github.com/1waytwitch-ui/sec-lab/releases/tag/v1.0.0-rc.2) and [official site](https://1waytwitch-ui.github.io/sec-lab/) provide downloads and verification instructions. Verify SHA-256 against a separately trusted manifest before opening a file. Extract the full portable ZIP in a private local folder. Run SEC-LAB.exe as a standard user on Windows 11 x64 with Windows PowerShell 5.1 and .NET Framework 4.8 or later. Use `--portable` to keep data next to the executable. Setup installs the same executable and LICENSE for the current user.
 
 [Build and verify](Build.md) · [SBOM](SBOM.cdx.json) · [User guide (FR)](Guide.md) · [Method](docs/METHODOLOGY.md) · [Privacy](PRIVACY.md) · [Report a security issue](SECURITY.md) · [Third-party components](Dependances.md)
 

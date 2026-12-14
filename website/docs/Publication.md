@@ -1,11 +1,11 @@
-# Préparer la publication v1.0.0-rc.2
+# Vérifier la préversion publique v1.0.0-rc.2
 
 Le code et sa documentation sont sous licence MIT, Copyright (c) 2026 Pigeon chanceux. Conserver LICENSE dans chaque copie. Vérifier les conditions propres aux composants et fournisseurs dans Dependances.md.
 
-1. Relire la branche, les auteurs et le contenu de chaque révision de la PR. Le dépôt de travail est privé. Le changement de visibilité, la fusion et la publication exigent une décision du titulaire.
+1. Télécharger les fichiers depuis la [préversion RC.2](https://github.com/1waytwitch-ui/sec-lab/releases/tag/v1.0.0-rc.2). La RC.2 est une version d’évaluation.
 2. Comparer les sources à la révision retenue et joindre le manifeste, la provenance et la SBOM de la construction exacte. Le ZIP source exclut .git et les fichiers générés. Les exécutables de cette RC sont non signés et la reproductibilité binaire reste à démontrer.
-3. Vérifier les trois artefacts selon la procédure ci-dessous. Préparer une préversion GitHub avec les noms du manifeste sous v1.0.0-rc.2. Tester chaque téléchargement après autorisation. Prévoir GitHub Private Vulnerability Reporting et vérifier sa disponibilité avant de l’annoncer.
-4. Le workflow Pages est manuel. Il exige un dépôt public, main, le fichier sur la branche par défaut, Actions autorisé, Pages configuré pour GitHub Actions et les autorisations de l’environnement github-pages. Il publie uniquement website. Ne le déclencher qu’après approbation. Adresse cible https://1waytwitch-ui.github.io/sec-lab/ . Aucun déploiement n’est acquis.
+3. Vérifier les trois artefacts selon la procédure ci-dessous. Pour [signaler une vulnérabilité en privé](https://github.com/1waytwitch-ui/sec-lab/security/advisories/new), connectez-vous à GitHub.
+4. Le [site officiel](https://1waytwitch-ui.github.io/sec-lab/) est déployé depuis le dossier website par le workflow manuel Pages.
 
 ## Analyse locale des nouveaux fichiers
 
