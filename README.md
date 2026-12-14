@@ -1,119 +1,37 @@
-﻿<p align="center">
-  <img src="assets/banner.svg" alt="SEC LAB" width="100%">
-</p>
+<p align="center"><img src="assets/banner.svg" alt="SEC LAB — Windows Security &amp; Vulnerability Intelligence" width="100%"></p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Platform-Windows-0d9488?style=flat-square">
-  <img src="https://img.shields.io/badge/Architecture-Local%20First-0d9488?style=flat-square">
-  <img src="https://img.shields.io/badge/Privacy-By%20Design-0d9488?style=flat-square">
-  <img src="https://img.shields.io/badge/Status-In%20Development-eab308?style=flat-square">
-</p>
+<p align="center"><a href="README.md">English</a> · <a href="README.fr.md">Français</a></p>
 
-<p align="center">
-  English | <a href="README.fr.md">Francais</a>
-</p>
+# SEC LAB 1.0.0 · Release Candidate 1
 
----
+**Windows x64 · Local first · MIT · v1.0.0-rc.1**
 
-## What is SEC LAB?
+SEC LAB is a French-language desktop application that helps you review Windows protections, installed software and potential vulnerabilities before sensitive work. This unsigned candidate is intended for evaluation. Public distribution is pending approval.
 
-SEC LAB is a local-first Windows security auditing
-and vulnerability intelligence tool.
+## What you can do
 
-It is designed to help users understand their exposure
-to security weaknesses and make informed decisions
-before performing sensitive operations.
+- Run an offline audit as a standard user. Review permissions, startup items, accounts, network exposure and backup indicators. Inspect a local 4688 event export when available.
+- Compare software versions with locally available vulnerability rules. Inspect CPE and PURL evidence, unresolved matches and support status. Download public catalogs manually, then run another audit.
+- Open a severity counter and review the supporting evidence. SL-1 presents observed risk and confidence separately. Missing evidence can prevent a score.
+- Simulate a correction, record a decision and check again after a manual intervention. Windows repairs and the privileged collector are disabled.
+- Start optional monitoring explicitly and stop it from any page. Reports stay local under Windows DPAPI. Plaintext exports need review before sharing.
 
-SEC LAB is particularly relevant to cryptocurrency users,
-developers, system administrators and anyone handling
-sensitive information.
+![Dashboard in an isolated Windows VM](website/dashboard.png)
 
-## Core features
+## Evidence and limits
 
-| Feature | Description |
-|---|---|
-| Security audit | Windows protections and system configuration |
-| Vulnerability intelligence | CVE, CPE and PURL analysis |
-| Software inventory | Installed software and unsupported versions |
-| Security score | Risk-based security assessment |
-| Assessment confidence | Transparency about audit coverage |
-| Assisted remediation | Controlled and validated corrective actions |
-| Monitoring | Optional system activity monitoring |
-| Local reports | Private security reports and audit history |
+The reference run matched **138/155** identities and evaluated **38/155** products at least partially. The offline VM measured **68/81** checks. **11 SL-1 assertions** passed. These are separate tests. The baseline screenshot and counts describe the earlier engine qualification, not an antivirus verdict on the new files.
 
-Some features are still being validated for the first release.
+CVE coverage is partial. No independent audit or digital signature is available. Byte-for-byte reproducibility has not been demonstrated. A high score cannot rule out compromise. See [test context](website/docs/Bilan.md) and [internal review](Audit.md).
 
-## Security awareness
+## Evaluate the candidate
 
-SEC LAB helps you understand the risks associated with:
+The [planned release](https://github.com/1waytwitch-ui/sec-lab/releases/tag/v1.0.0-rc.1) and [future site](https://1waytwitch-ui.github.io/sec-lab/) may be unavailable. Verify SHA-256 against a separately trusted manifest before opening a file. Extract the full portable ZIP in a private local folder. Run SEC-LAB.exe as a standard user on Windows 11 x64 with Windows PowerShell 5.1 and .NET Framework 4.8 or later. Use `--portable` to keep data next to the executable. Setup installs the same executable and LICENSE for the current user.
 
-- Cryptocurrency wallets and transaction signing
-- Financial platforms
-- Sensitive accounts and credentials
-- Confidential documents
-- Remote server administration
+[Build and verify](Build.md) · [SBOM](SBOM.cdx.json) · [User guide (FR)](Guide.md) · [Method](docs/METHODOLOGY.md) · [Privacy](PRIVACY.md) · [Report a security issue](SECURITY.md) · [Third-party components](Dependances.md)
 
-The application is designed to provide proportionate
-recommendations without automatically restricting users.
+**Don't trust. Verify.**
 
-## Privacy by design
+Engineered by Pigeon chanceux
 
-Our design objectives:
-
-- Local processing
-- No telemetry
-- No mandatory account
-- No personal inventory uploaded to external services
-- No permanent administrator privileges
-- Transparent network communications
-
-Public vulnerability databases may require internet access.
-
-## Don't trust. Verify.
-
-Trust should be based on evidence, not promises.
-
-The first public release is intended to provide:
-
-- Public source code
-- Documented build instructions
-- SHA-256 checksums
-- Software Bill of Materials (SBOM)
-- Security audit documentation
-- Transparent vulnerability assessment methodology
-- Documented release verification procedures
-
-Build reproducibility and digital signature status
-will be published once verified.
-
-## Downloads
-
-The first official release is currently being prepared.
-
-No public executable is available yet.
-
-## Documentation
-
-- [Privacy](PRIVACY.md)
-- [Security policy](SECURITY.md)
-- [Assessment methodology](docs/METHODOLOGY.md)
-
-## Important limitations
-
-SEC LAB is not an antivirus.
-
-It does not guarantee that a computer is secure,
-free from malware or suitable for every sensitive operation.
-
-The absence of detected vulnerabilities does not
-demonstrate the absence of risk.
-
-## License
-
-The open-source license is pending final approval.
-
----
-
-**Your machine. Your data. Your decisions.**
-
-Engineered by **Pigeon chanceux**.
+[MIT](LICENSE) · Copyright (c) 2026 Pigeon chanceux

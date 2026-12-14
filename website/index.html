@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<link rel="canonical" href="https://1waytwitch-ui.github.io/sec-lab/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="description" content="SEC LAB Desktop 1.0.0 RC. Examinez localement les protections de Windows, l’exposition aux vulnérabilités et les contrôles encore incertains.">
+<title>SEC LAB · Audit local pour Windows</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css">
+<script defer src="results.js"></script><script defer src="site.js"></script>
+</head>
+<body id="haut">
+<a href="#principal" class="skip">Accéder au contenu</a>
+<header><nav class="wrap" aria-label="Navigation principale">
+<a class="brand" href="#haut"><img width="34" height="34" src="mark.svg" alt="">SEC LAB</a>
+<div class="links"><a href="#outil">Fonctions</a><a href="#indice">Indice</a><a href="#verification">Vérification</a><a href="#confidentialite">Confidentialité</a><a href="#faq">FAQ</a></div>
+<a class="small" href="#telechargements">Télécharger ↓</a></nav></header>
+<main id="principal">
+<div class="hero"><div class="wrap split">
+<div class="intro">
+<p class="eyebrow"><span class="led"></span> 1.0.0 &nbsp;/&nbsp; Release Candidate</p>
+<h1>La sécurité de<br>votre PC, <em>à la loupe.</em></h1>
+<p class="lead">Repérez les protections Windows désactivées et les logiciels à vérifier. SEC LAB classe les priorités sur votre ordinateur, sans transmettre son inventaire.</p>
+<div class="actions"><a class="button" href="#telechargements">Obtenir SEC LAB &nbsp; ↓</a><a class="textlink" href="#indice">Comprendre l’indice ↘</a></div>
+<p class="sub">Windows x64 &nbsp;·&nbsp; Compte standard &nbsp;·&nbsp; Version non signée</p>
+</div>
+<img class="heroArt" alt="" width="580" height="560" src="scope.svg">
+</div></div>
+<div class="ribbon"><div class="wrap"><span>SEC LAB <b>/</b> Windows Security &amp; Vulnerability Intelligence</span><strong>Don't trust. Verify.</strong></div></div>
+<section id="outil" class="wrap">
+<p class="kicker">01 &nbsp; / &nbsp; SEC LAB Desktop</p>
+<h2>Que vérifier en premier&nbsp;?</h2>
+<div class="three">
+<article><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="18" rx="3"/><path d="M11 28h10m-5-5v5M3 15h7l3-6 5 10 3-4h8"/></svg>
+<h3>Les protections Windows</h3><p>Consultez les états de Defender, les comptes et les connexions réseau. Distinguez les écarts mesurés des informations inaccessibles avec vos droits.</p></article>
+<article><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="9"/><path d="m20 20 9 9M9 13h8m-4-4v8"/></svg>
+<h3>Les logiciels exposés</h3><p>Examinez la version, les plages concernées par une CVE et les conditions à confirmer. Un rapprochement de noms ne suffit pas à établir une vulnérabilité.</p></article>
+<article><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4v24M6 9h12l4 4h6M6 24h11l6-6h5"/><circle cx="6" cy="9" r="3"/><circle cx="6" cy="24" r="3"/></svg>
+<h3>Les changements récents</h3><p>Comparez les relevés locaux. La surveillance reste désactivée jusqu’à votre demande. Vous pouvez l’arrêter depuis chaque page de l’application.</p></article>
+</div>
+<figure id="preview" hidden><a id="plein"><img id="capture" alt="Tableau de bord SEC LAB en machine virtuelle avec les compteurs par gravité et les priorités."></a><figcaption>Capture de référence en VM &nbsp;·&nbsp; Ouvrir en pleine taille ↗</figcaption></figure>
+<a class="textlink" href="docs/Guide.md">Lire le guide utilisateur ↗</a></section>
+<div class="tint"><section id="indice" class="wrap split">
+<div><p class="kicker">02 &nbsp; / &nbsp; Méthode</p>
+<h2>Une note et son degré de confiance.</h2>
+<p>L’indice sur 100 retient l’écart documenté le plus pénalisant dans chaque domaine. Plusieurs avis concernant le même correctif ne se cumulent donc pas.</p>
+<div class="weights" aria-label="Poids des cinq domaines">
+<div><span>Vulnérabilités et mises à jour</span><meter aria-label="Vulnérabilités et mises à jour" min="0" max="30" value="30"></meter><b>30 %</b></div>
+<div><span>Protections Windows</span><meter aria-label="Protections Windows" min="0" max="30" value="25"></meter><b>25 %</b></div>
+<div><span>Intégrité et persistance</span><meter aria-label="Intégrité et persistance" min="0" max="30" value="20"></meter><b>20 %</b></div>
+<div><span>Comptes et réseau</span><meter aria-label="Comptes et réseau" min="0" max="30" value="15"></meter><b>15 %</b></div>
+<div><span>Sauvegardes et reprise</span><meter aria-label="Sauvegardes et reprise" min="0" max="30" value="10"></meter><b>10 %</b></div>
+</div>
+<p>La confiance indique si les preuves suffisent. Si elle est insuffisante, aucune note globale n’est affichée. Même une bonne note ne garantit ni l’absence de compromission ni la sûreté d’une transaction.</p>
+<a class="textlink" href="docs/Methode.md">Voir les pondérations et les limites ↗</a></div>
+<div class="lab"><p class="eyebrow">Exemples pédagogiques</p>
+<details open><summary>Protection désactivée</summary><p>Un état désactivé a été mesuré. Vérifiez le rôle de cette protection et l’existence d’une solution de remplacement avant de modifier Windows.</p></details>
+<details><summary>Couverture insuffisante</summary><p>Un catalogue manque. L’absence d’alerte renseigne peu sur les logiciels concernés. Actualisez les référentiels si vous le souhaitez puis relancez l’audit.</p></details>
+<details><summary>Correctif installé</summary><p>Marquer une action comme terminée ne modifie pas l’indice. Relancez un audit et vérifiez que le constat initial a disparu sur un périmètre comparable.</p></details>
+<small>Illustrations fictives. Ce site ne réalise aucun audit.</small></div>
+</section></div>
+<section id="telechargements" class="wrap">
+<p class="kicker">03 &nbsp; / &nbsp; Distribution</p>
+<h2>SEC LAB 1.0.0 <span class="rc">RC</span></h2>
+<p class="measure">Édition d’évaluation non signée, destinée aux essais en environnement isolé. Vérifiez la provenance et les empreintes avant toute exécution. La diffusion publique reste soumise à validation.</p>
+<div class="artifacts">
+<div class="artifact"><div><h3>Version portable</h3><p>Extraire le ZIP complet. Utiliser <code>--portable</code> pour stocker les données près du programme.</p></div><a download href="https://github.com/1waytwitch-ui/sec-lab/releases/download/v1.0.0-rc.1/SEC-LAB-Portable-1.0.0.zip">Portable .zip ↓</a></div>
+<div class="artifact"><div><h3>Installateur Windows</h3><p>Installe le programme et LICENSE pour l’utilisateur courant après confirmation.</p></div><a download href="https://github.com/1waytwitch-ui/sec-lab/releases/download/v1.0.0-rc.1/SEC-LAB-Setup-1.0.0.exe">Setup .exe ↓</a></div>
+<div class="artifact"><div><h3>Code source</h3><p>Examiner le moteur, les tests et les scripts de compilation. Code source sous licence MIT.</p></div><a download href="https://github.com/1waytwitch-ui/sec-lab/releases/download/v1.0.0-rc.1/SEC-LAB-Sources-1.0.0.zip">Sources .zip ↓</a></div></div>
+<div class="actions"><a class="button" href="https://github.com/1waytwitch-ui/sec-lab/releases/download/v1.0.0-rc.1/SHA256SUMS.txt" download>Empreintes SHA-256 ↓</a><a class="textlink" href="https://github.com/1waytwitch-ui/sec-lab">Documentation du dépôt ↗</a></div>
+<p class="sub">Liens prévus pour la publication GitHub v1.0.0-rc.1. Les fichiers peuvent être indisponibles avant validation.</p></section>
+<section class="wrap cut split" id="verification">
+<div><p class="kicker">04 &nbsp; / &nbsp; Vérification</p><h2>Avant de lancer.</h2>
+<p>Dans le dossier de téléchargement, utilisez Windows PowerShell et comparez la valeur <code>Hash</code> à celle du manifeste obtenu par un canal de confiance distinct. En cas d’écart, suspendez l’essai.</p>
+<p>Le statut attendu pour cette édition est <code>NotSigned</code>. Une empreinte détecte une différence. Une signature établit la provenance sous certaines conditions. Aucune des deux ne garantit l’innocuité.</p>
+<div class="actions"><a class="textlink" href="docs/Build.md">Compiler ↗</a><a class="textlink" href="docs/Signature.md">Vérifier la signature ↗</a></div></div>
+<div class="terminal"><div>Windows PowerShell <span>x64</span></div>
+<pre><code><i># Empreinte de l’archive</i>
+Get-FileHash -Algorithm SHA256 .\SEC-LAB-Portable-1.0.0.zip
+
+<i># Empreinte et signature de l’installateur</i>
+Get-FileHash -Algorithm SHA256 .\SEC-LAB-Setup-1.0.0.exe
+Get-AuthenticodeSignature .\SEC-LAB-Setup-1.0.0.exe
+
+<i># Dans le dossier des sources extraites</i>
+.\Tests.ps1
+.\Build.ps1
+.\ScoreTests.ps1
+.\Package.ps1
+.\Verify.ps1 -Folder ..\Distribution-1.0.0</code></pre></div></section>
+<div class="tint"><section id="confidentialite" class="wrap split">
+<div><p class="kicker">05 &nbsp; / &nbsp; Vie privée</p>
+<h2>Vos relevés restent locaux.</h2>
+<p>SEC LAB Desktop fonctionne sans compte en ligne. L’audit hors connexion exploite les données disponibles localement. Un premier audit sans catalogue aura une couverture limitée.</p>
+<p>Les historiques sont protégés par Windows DPAPI et liés au profil local. Un export en clair peut contenir des détails sensibles. Relisez-le avant de le partager.</p>
+<a class="textlink" href="docs/PRIVACY.md">Politique de confidentialité ↗</a></div>
+<div><details open><summary>Autorisations nécessaires</summary><p>Utilisez un compte standard, Windows x64, Windows PowerShell 5.1 et .NET Framework 4.8. L’application consulte les informations accessibles à ce compte. Le collecteur privilégié reste désactivé pour cette édition.</p></details>
+<details><summary>Communications réseau</summary><p>Actualisation manuelle en HTTPS après confirmation. Les services distants reçoivent notamment l’adresse IP. Les requêtes visent des données publiques prédéfinies. Le premier téléchargement peut atteindre plusieurs centaines de Mo.</p>
+<p class="hosts">nvd.nist.gov · services.nvd.nist.gov · www.cisa.gov · cveawg.mitre.org · api.github.com · codeload.github.com · api.osv.dev · api.msrc.microsoft.com · builds.dotnet.microsoft.com · epss.empiricalsecurity.com · docs.python.org · www.7-zip.org</p>
+<p>Les liens documentaires ouverts par vos soins et les vérifications de certificats de Windows peuvent contacter d’autres services.</p></details>
+<details><summary>Ce site consulte-t-il mon ordinateur&nbsp;?</summary><p>Aucun inventaire dans le navigateur, aucun formulaire, aucune analyse d’audience. Le site charge ses propres ressources statiques. L’hébergeur peut conserver des journaux de connexion.</p></details></div>
+</section></div>
+<section class="wrap split" id="faq">
+<div><p class="kicker">06 &nbsp; / &nbsp; Recette</p>
+<h2>Résultats et limites.</h2><ul id="tests"></ul>
+<p>La reproductibilité binaire reste à démontrer. La couverture CVE demeure partielle. Les conditions d’installation, versions corrigées et dépendances peuvent nécessiter une vérification manuelle. L’audit interne ne vaut pas expertise indépendante.</p>
+<a class="textlink" href="docs/Bilan.md">Consulter le bilan des tests ↗</a><p><a href="docs/Audit.md">Audit interne</a> · <a href="docs/SBOM.cdx.json">SBOM</a> · <a href="https://github.com/1waytwitch-ui/sec-lab/releases/download/v1.0.0-rc.1/Provenance.json">Provenance prévue</a> · <a href="docs/Publication.md">Vérification antivirus</a></p></div>
+<div><h3>Questions fréquentes</h3>
+<details><summary>Une CVE signifie-t-elle une intrusion&nbsp;?</summary><p>Non. Une CVE décrit une vulnérabilité. Vérifiez si la version et la configuration installées sont concernées. L’exploitation sur un poste demande des preuves distinctes.</p></details>
+<details><summary>Que faire avant une opération sensible&nbsp;?</summary><p>Examinez les alertes prioritaires et les contrôles manquants. En cas de doute sérieux, privilégiez un environnement mieux vérifié. SEC LAB ne demande jamais votre phrase de récupération, vos mots de passe ou vos clés privées.</p></details>
+<details><summary>Un résultat antivirus suffit-il&nbsp;?</summary><p>Une analyse sans détection ne garantit pas l’innocuité. Consultez les résultats publics éventuels par empreinte SHA-256 sans téléverser le fichier. L’accès aux sources facilite la vérification indépendante sans fournir de garantie absolue.</p></details>
+<details><summary>Comment signaler une vulnérabilité&nbsp;?</summary><p>Préparez la version, l’impact et des étapes reproductibles sur une machine isolée. Retirez les données personnelles et gardez les détails sensibles privés. Le signalement confidentiel GitHub est envisagé. Son activation reste à confirmer. Suivez la <a href="docs/SECURITY.md">procédure de signalement</a> dès qu’un canal confidentiel est confirmé.</p></details></div>
+</section></main>
+<footer><div class="wrap"><div><a class="brand" href="#haut"><img width="28" height="28" src="mark.svg" alt="">SEC LAB</a><p lang="en">Engineered by Pigeon chanceux.</p><a href="docs/LICENSE">MIT · Copyright (c) 2026 Pigeon chanceux</a></div><a class="textlink" href="#haut">Haut de page ↑</a></div></footer>
+</body></html>

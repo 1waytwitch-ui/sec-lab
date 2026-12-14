@@ -1,11 +1,11 @@
-﻿# Security Assessment Methodology
+# Security Assessment Methodology
 
 SEC LAB is designed to distinguish observed security
 risks from assessment uncertainty.
 
-## Proposed security score
+## SL-1 score
 
-| Domain | Initial weight |
+| Domain | Weight |
 |---|---:|
 | Vulnerabilities and updates | 30% |
 | Windows protections | 25% |
@@ -13,7 +13,7 @@ risks from assessment uncertainty.
 | Accounts and network exposure | 15% |
 | Backup and resilience | 10% |
 
-These weights are provisional and subject to validation.
+These weights are educational. Only the strongest supported penalty in each domain counts. A confirmed critical finding caps the result at 39.
 
 ## Assessment confidence
 
@@ -31,5 +31,4 @@ evidence of security.
 - No assumption that a vulnerability proves compromise
 - Proportionate recommendations for sensitive operations
 
-The final scoring algorithm, thresholds and test
-results will be documented before public release.
+Eleven SL-1 assertions passed in the reference tests. See [method and thresholds (FR)](../Methode.md) and [synthetic tests](../ScoreTests.ps1).
