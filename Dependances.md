@@ -1,6 +1,6 @@
 # Composants et licences
 
-- SEC LAB 1.0.0, application C# et scripts PowerShell intégrés. Code du projet, aucune licence de redistribution du code source ajoutée. Obtenir l’autorisation du titulaire avant redistribution à des tiers.
+- SEC LAB 1.0.0, application C# et scripts PowerShell intégrés. [Licence MIT](LICENSE) · Copyright (c) 2026 Pigeon chanceux. Conserver la notice et le texte de permission. La licence du projet ne change pas celle des composants tiers.
 - Windows x64, WPF, Windows Forms pour Setup, .NET Framework 4.8, System.Web.Extensions, System.Security, Windows PowerShell 5.1, CIM, fournisseurs Windows, DPAPI, Windows Trust et API système. Composants du poste soumis aux conditions Microsoft applicables à Windows et .NET Framework. Aucun runtime Microsoft redistribué.
 - Compilation via le compilateur C# du Framework Windows. Aucun paquet NuGet, moteur web, pilote, SQLite ou service embarqué.
 - Données optionnelles téléchargées directement auprès de CISA KEV, NVD, GitHub Security Advisories, OSV, MSRC et Microsoft .NET. Les catalogues locaux ne sont pas distribués. Conditions propres aux fournisseurs. Les identifiants CVE et les noms de produits appartiennent à leurs titulaires.
@@ -19,3 +19,5 @@
 
 - History.cs utilise GZipStream, SHA-256, JavaScriptSerializer et DPAPI. Aucune base externe redistribuée dans le ZIP. Les flux annuels publics NVD sont récupérés à la demande. Les fournisseurs de données conservent leurs droits respectifs.
 - Dependencies.cs inspecte des métadonnées locales en lecture seule. Les exemples PowerShell sont présentés sous forme de texte. Protocol.cs appartient aux essais isolés et ne fait pas partie du programme standard.
+
+Les actions GitHub référencées sont des outils de CI externes. Leurs implémentations ne sont pas incluses. La capture de démonstration montre une VM isolée. Aucun paquet de police, système Windows ou catalogue fournisseur n’est fourni.

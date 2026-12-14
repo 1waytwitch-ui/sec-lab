@@ -20,7 +20,7 @@ Les exports HTML et JSON complets sont en clair. Le partage propose uniquement d
 
 ## Installation et retour
 
-L’installateur facultatif SEC-LAB-Setup-1.0.0.exe demande confirmation et copie uniquement le programme dans LocalAppData, sous Programs puis SEC LAB puis 1.0.0. Aucun raccourci ni modification du registre. Ouvrir le programme depuis ce dossier. Le même installateur avec --remove demande confirmation et ne retire que le binaire identique. Les données et les autres versions restent en place. Ne jamais exécuter le programme en administrateur.
+L’installateur facultatif SEC-LAB-Setup-1.0.0.exe demande confirmation et copie SEC-LAB.exe et le fichier [LICENSE](LICENSE) de la licence MIT dans LocalAppData, sous Programs puis SEC LAB puis 1.0.0. Aucun raccourci ni modification du registre. Ouvrir le programme depuis ce dossier. Le même installateur avec --remove demande confirmation et retire le binaire identique et la licence si elle est inchangée. Un fichier préexistant bloque l’installation. Ne jamais écraser une installation antérieure. Les données et les autres versions restent en place. Ne jamais exécuter le programme en administrateur.
 
 Les mises à jour sont bloquées sans certificat approuvé. Pour une nouvelle livraison, conserver l’ancienne version et une copie des données, vérifier origine, signature quand disponible et empreintes hors bande, puis tester séparément sans écraser le répertoire précédent. Revenir au binaire précédemment validé seulement si sa version reste sûre. Ne jamais restaurer des données en écrasant les originaux.
 

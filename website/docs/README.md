@@ -14,4 +14,4 @@ Application de bureau Windows x64, en français. Lancez une collecte ponctuelle 
 Consultez le [guide](Guide.md), la [méthode](Methode.md), la [couverture](Couverture.md), les [flux réseau](PRIVACY.md), l’[audit interne](Audit.md), les [dépendances](Dependances.md), la [SBOM](SBOM.cdx.json) et les [consignes de sécurité](SECURITY.md).
 
 ## Statut
-Source disponible pour examen. MIT proposée, en attente de l’accord du titulaire. Aucun droit de redistribution supplémentaire n’est accordé à ce stade. La signature de marque « Open Source. Local. Private. Verifiable. » est réservée à l’adoption effective d’une licence ouverte. Aucun dépôt public ni canal de mise à jour approuvé pour cette RC.
+[Licence MIT](LICENSE) · Copyright (c) 2026 Pigeon chanceux. Version candidate non signée.

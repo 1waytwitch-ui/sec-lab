@@ -1,20 +1,5 @@
-﻿# Security Policy
+# Security policy · 1.0.0 RC
 
-SEC LAB is currently preparing its first public release.
+GitHub Private Vulnerability Reporting is the intended confidential channel. Its activation has not been confirmed. Use “Report a vulnerability” only if available on the official repository’s Security tab. Until then, contact the maintainer through an established private channel. If none is verified, keep details private. Do not disclose sensitive information in issues or pull requests.
 
-## Reporting vulnerabilities
-
-A dedicated vulnerability disclosure process will be
-established before public release.
-
-Do not publish sensitive vulnerability details,
-personal audit reports, credentials or private keys
-in public GitHub issues.
-
-## Verification
-
-Users should verify release checksums, source code,
-build documentation and digital signatures when available.
-
-An antivirus result or a valid signature does not
-guarantee that software is free from malicious behavior.
+Provide the version, SHA-256, impact and minimal steps using synthetic data. Never include secrets, raw logs or personal inventories. No response deadline is promised. See [French instructions](docs/SECURITY-TECHNICAL.md).

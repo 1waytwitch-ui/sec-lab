@@ -1,5 +1,5 @@
 name: Windows x64
-on: [push, pull_request]
+on: [workflow_dispatch]
 permissions:
   contents: read
 jobs:
@@ -12,6 +12,12 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - name: Check Windows prerequisites
+        run: |
+          if ($PSVersionTable.PSEdition -ne 'Desktop' -or ![Environment]::Is64BitProcess) { throw 'Windows PowerShell x64' }
+          if (!(Test-Path "$env:windir\Microsoft.NET\Framework64\v4.0.30319\csc.exe")) { throw 'csc.exe' }
+          if ((Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full').Release -lt 528040) { throw '.NET Framework 4.8' }
+          Add-Type -AssemblyName PresentationFramework
       - run: .\Tests.ps1
       - run: .\Build.ps1
       - run: .\ScoreTests.ps1

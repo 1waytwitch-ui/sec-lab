@@ -6,7 +6,7 @@ using System.Security.Principal;
 using System.Windows.Forms;
 using System.Runtime.InteropServices;
 [assembly:AssemblyVersion("1.0.0.0")]
-[assembly:AssemblyInformationalVersion("1.0.0-rc")]
+[assembly:AssemblyInformationalVersion("1.0.0-rc.1")]
 [assembly:AssemblyCompany("Pigeon chanceux")]
 [assembly:AssemblyProduct("SEC LAB Setup")]
 class Setup {
@@ -19,26 +19,48 @@ class Setup {
    catch(FileNotFoundException){}catch(DirectoryNotFoundException){}
   }
  }
+ static void SaveNew(string path,Stream data,string expected){
+  Check(path);
+  data.Position=0;
+  bool created=false;
+  try{
+   using(var f=new FileStream(path,FileMode.CreateNew,FileAccess.Write,FileShare.None)){
+    created=true;data.CopyTo(f);f.Flush(true);
+   }
+   Check(path);
+   using(var f=File.OpenRead(path)){if(Hash(f)!=expected)throw new InvalidDataException();}
+  }catch{if(created){Check(path);File.Delete(path);}throw;}
+ }
+ static bool Matches(string path,string expected){
+  Check(path);
+  using(var f=File.OpenRead(path))return Hash(f)==expected;
+ }
  [STAThread] static int Main(string[] args){
   bool test=args.Length==1&&args[0]=="--verify";
   try{
    if(!SetDefaultDllDirectories(0x800)||new WindowsPrincipal(WindowsIdentity.GetCurrent()).IsInRole(WindowsBuiltInRole.Administrator))throw new UnauthorizedAccessException();
    var root=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Programs","SEC LAB","1.0.0");
    var target=Path.Combine(root,"SEC-LAB.exe");
-   Check(target);
+   var license=Path.Combine(root,"LICENSE");
+   Check(target);Check(license);
+   using(var terms=Assembly.GetExecutingAssembly().GetManifestResourceStream("LICENSE"))
    using(var data=Assembly.GetExecutingAssembly().GetManifestResourceStream("Payload")){
-    if(Hash(data)!=Pin.Value)throw new InvalidDataException();
+    if(Hash(data)!=Pin.Value||Hash(terms)!=Pin.License)throw new InvalidDataException();
     if(test)return 0;
     bool remove=args.Length==1&&args[0]=="--remove";
     if(args.Length>0&&!remove)return 2;
-    if(MessageBox.Show((remove?"Retirer uniquement la copie identique de":"Installer sans écrasement")+"\n"+target+"\nLes données et les autres versions seront conservées.","SEC LAB 1.0.0 · non signé",MessageBoxButtons.YesNo,MessageBoxIcon.Question,MessageBoxDefaultButton.Button2)!=DialogResult.Yes)return 0;
+    string prompt=remove?"Retirer SEC-LAB.exe et sa licence MIT si elle est inchangée ?":"Installer SEC-LAB.exe et sa licence MIT sans écrasement ?";
+    if(MessageBox.Show(prompt+"\n"+root+"\nLes données et les autres versions seront conservées.","SEC LAB 1.0.0 RC.1 · non signé",MessageBoxButtons.YesNo,MessageBoxIcon.Question,MessageBoxDefaultButton.Button2)!=DialogResult.Yes)return 0;
     if(remove){
-     using(var f=File.OpenRead(target)){if(Hash(f)!=Pin.Value)throw new InvalidDataException();}
+     if(!Matches(target,Pin.Value))throw new InvalidDataException();
      Check(target);File.Delete(target);
+     if(File.Exists(license)&&Matches(license,Pin.License))File.Delete(license);
     }else{
-     Directory.CreateDirectory(root);Check(target);data.Position=0;
-     using(var f=new FileStream(target,FileMode.CreateNew,FileAccess.Write,FileShare.None)){data.CopyTo(f);f.Flush(true);}
-     using(var f=File.OpenRead(target)){if(Hash(f)!=Pin.Value)throw new InvalidDataException();}
+     Directory.CreateDirectory(root);Check(target);Check(license);
+     if(File.Exists(target)||File.Exists(license))throw new IOException();
+     SaveNew(license,terms,Pin.License);
+     try{SaveNew(target,data,Pin.Value);}
+     catch{if(Matches(license,Pin.License))File.Delete(license);throw;}
     }
     MessageBox.Show(remove?"Copie retirée. Données conservées.":"Application installée dans\n"+root,"SEC LAB");return 0;
    }

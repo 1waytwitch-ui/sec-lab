@@ -1,4 +1,4 @@
-﻿.env
+.env
 .env.*
 !.env.example
 *.pfx
@@ -38,3 +38,12 @@ website/downloads/
 *.vdi
 *.iso
 *.pdb
+*.obj
+*.tmp
+*.cache
+*.rejected
+*.ok
+*.error
+*.pulse
+*.review
+Distribution-*/

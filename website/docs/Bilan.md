@@ -1,7 +1,7 @@
-# SEC LAB 1.0.0 · Release Candidate
+# Qualification antérieure du moteur · 1.0.0 RC
 14 décembre 2026 • Windows x64 • Engineered by Pigeon chanceux
 
-**Prête pour utilisation standard en évaluation encadrée. Bêta publique et diffusion stable non validées.** L’application donne une lecture partielle des contrôles accessibles au compte standard. Elle ne certifie pas un poste et ne modifie pas les protections.
+Ces résultats décrivent la livraison antérieure du 14 décembre 2026. La RC.1 intègre la licence MIT et modifie le conditionnement. Ce bilan historique ne valide pas ses nouveaux fichiers. L’application donne une lecture partielle des contrôles accessibles au compte standard. Elle ne certifie pas un poste et ne modifie pas les protections.
 
 ## Comparaison hors ligne
 
@@ -24,7 +24,7 @@ Python distingue la distribution du lanceur et des composants. Les cas historiqu
 | Collecteur séparé | IPC standard / administrateur ponctuel réussi, validation des pairs et lecture d’un vrai export EVTX 4688 de la VM. Politique d’audit restaurée, masques 0 → 1 → 0 et sauvegardes identiques. TPM et disques sans instance, exclusions et BitLocker indéterminés. Aucune élévation dans le binaire public. |
 | Surveillance | Inactive au départ. Deux essais courts successifs en VM, un arrêt au bouton puis une fermeture pendant la collecte. Verrou et moteur libérés dans les deux cas. Chronométrages depuis activation de 1,345 et 1,224 s, demande d’arrêt après environ une seconde. Le premier montage du test de fermeture manquait d’un dossier, corrigé avant le second essai. Aucun enfant relevé par le filtre 4688 pendant la première séquence, aucun processus SEC LAB résiduel. Cette observation ne garantit pas l’absence de fenêtre sur tous les postes. Double lancement volontaire non testé. |
 | Corrections | Diagnostics, simulation, suivi et nouvelle vérification. Pas de réparation Windows exécutable. Installation et retrait du produit seuls testés comme changements réels dans cette VM. |
-| Intégrité | Les trois SHA-256 sont vérifiés. Les 50 entrées de l’archive source sont identiques au dossier GitHub. Les deux exécutables sont non signés. |
+| Intégrité | Les trois SHA-256 sont vérifiés. La comparaison des 50 entrées concernait l’ancienne archive source. Les deux exécutables sont non signés. |
 
 ## Vérification du site
 
@@ -37,6 +37,6 @@ Un seul audit sur la VM vierge a pris 24,366 s contre 25,984 s au précédent es
 ## Échecs et limites de diffusion
 
 - La reconstruction B a rendu un ZIP source identique. Le portable et Setup diffèrent. Les deux programmes principaux ont la même taille, 47 octets différents, des horodatages PE et MVID distincts. Après neutralisation en mémoire de l’horodatage PE, du MVID binaire et de sa représentation textuelle dans le nom généré par le compilateur, les deux programmes principaux sont identiques. Les fichiers livrés n’ont pas été modifiés. L’icône et le moteur assemblé sont identiques. Setup embarque le programme et son empreinte. La reproductibilité binaire n’est pas démontrée. Provenance.json est une déclaration locale non signée.
-- Defender a échoué sur chacun des trois artefacts dans la VM hors réseau, service désactivé et erreur 0x800106ba. L’envoi automatique d’échantillons étant autorisé par la configuration de l’hôte, aucune analyse à la demande sur l’hôte n’a été effectuée. Aucun téléversement VirusTotal. Aucun verdict antivirus.
+- L’essai Defender dans la VM initiale a échoué (0x800106ba). Selon le titulaire, les analyses suivantes sur l’hôte et sur le portable extrait de cette ancienne livraison n’ont signalé aucune menace. La première durée journalisée était de zéro seconde. Aucun verdict n’est transposable à la RC.1. Voir la [procédure](Publication.md).
 - Actualisation réseau complète, parité exhaustive des anciennes fonctions, couverture multi-postes, audit indépendant et CI distante non validés. La lecture des caches ne teste pas le téléchargement. Les seuils de confiance utilisent des libellés de rapport et doivent être testés à chaque évolution de format.
-- Avant diffusion, décider de la licence, organiser une analyse antivirus isolée opérationnelle, tester les mises à jour des catalogues, le comportement sur d’autres profils et les limites des imports, définir le canal de sécurité, faire examiner et signer les exécutables si autorisé, puis autoriser séparément toute publication.
+- Avant diffusion, organiser une analyse antivirus isolée opérationnelle, tester les mises à jour des catalogues, le comportement sur d’autres profils et les limites des imports, définir le canal de sécurité, faire examiner et signer les exécutables si autorisé, puis autoriser séparément toute publication.

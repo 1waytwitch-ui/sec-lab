@@ -1,5 +1,9 @@
 ﻿$ErrorActionPreference='Stop'
 Set-Location -LiteralPath $PSScriptRoot
+if(![Environment]::Is64BitProcess -or $PSVersionTable.PSEdition -ne 'Desktop' -or $PSVersionTable.PSVersion -lt [version]'5.1'){throw 'Windows PowerShell 5.1 x64 requis'}
+foreach($f in 'Engine.txt','SEC-LAB.ico','SEC-LAB.exe'){
+ if(Test-Path -LiteralPath $f){throw "Construction attendue dans un dossier vierge ($f)"}
+}
 $fx="$env:windir\Microsoft.NET\Framework64\v4.0.30319"
 $refs=@('System.Security','System.Web.Extensions','System.Xaml','System.Core','System')|ForEach-Object {"/r:$fx\$_.dll"}
 $refs+=@('PresentationCore','PresentationFramework','WindowsBase')|ForEach-Object {"/r:$fx\WPF\$_.dll"}

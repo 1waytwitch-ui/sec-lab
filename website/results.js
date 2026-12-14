@@ -1,1 +1,9 @@
-window.SEC_RESULTS = {"hashes": ["A85414357E24713EFE5DD7AC4D2F6D4FE1BDC6C20E0C0DFD8CA47C65257E0D4C", "612BEE307D7668AA9BA0A23856481D7AB5E76001F07F51433DD8CA1FDCC008F1", "898BCCA935190F058A73312FE7B47C5FC107D0DB865C4A067DDD96C513912962"], "screenshot": "dashboard.png", "tests": ["Audit en VM hors ligne en 24,37 s, pic de 244,2 Mio.", "68 contrôles sur 81 mesurés. Installation, retrait et arrêt de la surveillance vérifiés en VM.", "38 produits sur 155 évalués au moins partiellement sur la référence, contre 25 auparavant.", "Deux compilations réussies, binaires distincts. Analyse Defender indisponible en VM."]};
+window.SEC_RESULTS = {
+  screenshot: "dashboard.png",
+  tests: [
+    "Référence du moteur du 14 décembre 2026, distincte des nouveaux fichiers RC.1.",
+    "138/155 identités rapprochées et 38/155 produits évalués au moins partiellement.",
+    "68/81 collectes mesurées en VM. Les 11 assertions de notation SL-1 ont réussi.",
+    "Aucun verdict antivirus pour les nouveaux fichiers. Vérifiez le manifeste de la version exacte."
+  ]
+};

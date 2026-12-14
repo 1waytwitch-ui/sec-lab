@@ -1,13 +1,21 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "version": 1,
+  "version": 2,
   "metadata": {
     "component": {
       "name": "SEC LAB",
-      "version": "1.0.0-rc",
+      "version": "1.0.0-rc.1",
       "type": "application",
-      "bom-ref": "SEC-LAB"
+      "bom-ref": "SEC-LAB",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Copyright (c) 2026 Pigeon chanceux"
     }
   },
   "components": [
@@ -1063,9 +1071,17 @@
     },
     {
       "name": "SEC-LAB-Setup",
-      "version": "1.0.0-rc",
+      "version": "1.0.0-rc.1",
       "type": "application",
-      "bom-ref": "Setup"
+      "bom-ref": "Setup",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Copyright (c) 2026 Pigeon chanceux"
     }
   ],
   "dependencies": [

@@ -12,7 +12,7 @@ Depuis la racine des sources, utiliser une stratégie d’exécution autorisée.
 .\Verify.ps1 -Folder ..\Distribution-1.0.0
 ~~~
 
-Build assemble dix scripts en ressource, vérifie leur syntaxe, génère l’icône et compile le programme x64. Package exige un dossier frère Distribution-1.0.0 vide, incorpore le condensat et le binaire dans Setup, vérifie la liste fermée de chaque ZIP et recalcule chaque empreinte. Les tests de notation utilisent les types Row et Report extraits du moteur. Isolated.cs et Protocol.cs ne sont pas liés au programme public. La CI ne lance pas d’audit de poste. Elle n’a pas été exécutée sur GitHub.
+Build assemble dix scripts en ressource, vérifie leur syntaxe, génère l’icône et compile le programme x64. Package exige un dossier frère Distribution-1.0.0 vide, incorpore le programme, LICENSE et leurs deux empreintes dans Setup, vérifie la liste fermée de chaque ZIP et recalcule chaque empreinte. Les tests de notation utilisent les types Row et Report extraits du moteur. Isolated.cs et Protocol.cs ne sont pas liés au programme public. Le workflow de compilation est manuel et suppose un dépôt propre sur windows-2022 avec Windows PowerShell x64, WPF, le compilateur Framework et les assemblages Windows. Le script de vérification contrôle les trois fichiers du manifeste. La CI ne lance pas d’audit de poste. Elle n’a pas été exécutée sur GitHub.
 
 Pour vérifier une livraison sans exécuter de script, utiliser Get-FileHash -Algorithm SHA256 sur chacun des trois fichiers et comparer toutes les valeurs à une référence authentifiée séparément. Le manifeste fourni à côté des binaires peut être remplacé avec eux.
 

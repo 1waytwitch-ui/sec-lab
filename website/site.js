@@ -1,4 +1,4 @@
-﻿"use strict";
+"use strict";
 (() => {
   const local = window.SEC_RESULTS || {};
   const shot = local.screenshot;
@@ -17,13 +17,4 @@
       byId("tests").appendChild(item);
     }
   }
-  document.querySelectorAll(".artifact").forEach((row, i) => {
-    const hash = (local.hashes || [])[i];
-    if (typeof hash !== "string" || !/^[a-f0-9]{64}$/i.test(hash)) return;
-    const field = document.createElement("code");
-    field.textContent = hash.toUpperCase();
-    field.className = "hash";
-    field.title = "Empreinte SHA-256";
-    row.firstElementChild.appendChild(field);
-  });
 })();

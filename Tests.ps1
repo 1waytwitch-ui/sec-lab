@@ -1,4 +1,5 @@
 ﻿$ErrorActionPreference='Stop'
+Set-Location -LiteralPath $PSScriptRoot
 . ([scriptblock]::Create((Get-Content Aliases.ps1 -Raw -Encoding UTF8)))
 . ([scriptblock]::Create((Get-Content Correlation.ps1 -Raw -Encoding UTF8)))
 $m=@{criteria='cpe:2.3:a:google:chrome:*:*:*:*:*:windows:x64:*';vulnerable=$true;versionStartIncluding='1.0';versionEndExcluding='2.0'}
