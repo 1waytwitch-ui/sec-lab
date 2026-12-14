@@ -1,0 +1,1989 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "name": "SEC LAB",
+      "version": "1.0.0-rc",
+      "type": "application",
+      "bom-ref": "SEC-LAB"
+    }
+  },
+  "components": [
+    {
+      "version": "4.0.0.0",
+      "name": "mscorlib",
+      "bom-ref": "mscorlib",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "83462FC783328BA88EEC03E45C9298F66D3EAE419F6C6C520304AF3F168351DD"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "PresentationFramework",
+      "bom-ref": "PresentationFramework",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9139538E0CF10413669A1EDBC0AA1FE619D543056761F30133E3D05D6308040D"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Web.Extensions",
+      "bom-ref": "System.Web.Extensions",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5F53B1DCB10DDDF11D0B0CE826334BBDBAB971F12B789ED4AB3947103AA648D2"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "3.0.0.0",
+      "name": "System.Management.Automation",
+      "bom-ref": "System.Management.Automation",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "318D661161E06594B28F9805E68352451C049B9486F91E8A0EC823E2B567767D"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Core",
+      "bom-ref": "System.Core",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "D1BAFEE1A4DD7E7BD9ADF6859E7B1B654D1B4E0D031A38795E33BA040508C09D"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "PresentationCore",
+      "bom-ref": "PresentationCore",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4AF5B4A4CB364E4E7DFB35B4B2ACFBB0DE7092AEA108A993BAB03C95013BE9FA"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "WindowsBase",
+      "bom-ref": "WindowsBase",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "76A95E403AF455D74FEBC5741B3E5ADD6FE90FF6545C76A62CFD6B5574B320E2"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System",
+      "bom-ref": "System",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5E61F29BFBD4737EB43AD0C2D89B578B378AA8104A23DCD6698F2CB3EE8D7D7A"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Security",
+      "bom-ref": "System.Security",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "30EBAD92E126C03FD71E2A430EE509435A10B5610C4911C93F616818FDA51AD8"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Runtime.Serialization",
+      "bom-ref": "System.Runtime.Serialization",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7F30C677BA8781EE42DD50F6F56ED787679FF48BE91E66F5B8D186F9F4931782"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Windows.Forms",
+      "bom-ref": "System.Windows.Forms",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "CE60E5FECF60F3F394988CA439084296CA099711D90A1E179FDAF4FB2D74EE50"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Drawing",
+      "bom-ref": "System.Drawing",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "182431D774D5B55F4C4EEDA285FD61DB39F49349E3673235BD9B3D5FBE865434"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.IO.Compression",
+      "bom-ref": "System.IO.Compression",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3AA72611A1FDC07E6F0057BBBA031FA32B7DB3B6D9AE0CBE9D1E4820B58180AD"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Xaml",
+      "bom-ref": "System.Xaml",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "82016E8382D33BCFDB60DF184196B0E4F2B6B4438CBE02DAD6577F857F1C5782"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Configuration",
+      "bom-ref": "System.Configuration",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "E346F5D994FECAF847D7E675A96F6DE82288CE471B008F4C7B579935A39CCB7A"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Xml",
+      "bom-ref": "System.Xml",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "FD5BAC1DBE02BC0E91EABDBAEFB102F44C1A391269B856D97C39CEF9851CB983"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "UIAutomationProvider",
+      "bom-ref": "UIAutomationProvider",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3A2A5F19243EB4D91E01D35CC8BF7BCD61E4AAAD5384E49C21DC62CB43BAACB9"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "UIAutomationTypes",
+      "bom-ref": "UIAutomationTypes",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "09564FBE057201E221B5CC1534A3D9FE666E91E00602900C80DC20C926D850F6"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "ReachFramework",
+      "bom-ref": "ReachFramework",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2CC46D70B0E48FFCA01CF6860D013ECEB0E03E8CD53315DAAEC5D5464CADA4D9"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "PresentationUI",
+      "bom-ref": "PresentationUI",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "C5B1CEF015C33677B67331B19187BD1335757D1B6F5558CA95027D12DA9C4256"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Printing",
+      "bom-ref": "System.Printing",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "E513DEFFF11AD73366A862B86BE3775D7079FD391945959678D3FA544AEE9939"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "Accessibility",
+      "bom-ref": "Accessibility",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "E64CA8220EE5434ECB07E4DE16B8498AE6AE30100B8B8F8DFD8EDACCF782A1FC"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Deployment",
+      "bom-ref": "System.Deployment",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "E11A686DAC67AA3F12D1E19380A1ED6A15CCDAB9D73604A3B56D248870BC9131"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Web",
+      "bom-ref": "System.Web",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "DEFD29806E323FC5176C4CAA0C0E27256A97E019A9E615EE695D078DC387CAF2"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Web.Services",
+      "bom-ref": "System.Web.Services",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "86550CE21D294015B8F365E7F7EAAE709CF42A5A364E8A223FE6F08053CA8EC1"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Data.Services.Design",
+      "bom-ref": "System.Data.Services.Design",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "93EE1CFE0677ED940261A99991B698D32B0F936DF1DCD2F68449B7BC8A888E25"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.ServiceModel",
+      "bom-ref": "System.ServiceModel",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "67210756CA1BE31659891B6859BE1B90D1D8498B6A2FB2922DEC4934A6B430AD"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Design",
+      "bom-ref": "System.Design",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8F7A85741DAB8EA581A604E5F28FE566C2531492B901C9E5C4ED54273E6FC84C"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Data.Linq",
+      "bom-ref": "System.Data.Linq",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2F5096DEA2FDF1CF444F562B61827DC377694B6675BB5F1B0CE8F1D0B0B5C9FE"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Web.ApplicationServices",
+      "bom-ref": "System.Web.ApplicationServices",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "30C39B43D447DC7A343B2C08D3C835E39B330C0DC6DD718AF38D9E25B6B3922F"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Data",
+      "bom-ref": "System.Data",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "831AE35D1F166F67389FE58C1F40942197A8D99ACDD418DBDA9754C2ED1FE9F3"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.ServiceModel.Activation",
+      "bom-ref": "System.ServiceModel.Activation",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4C70A9E9720727BA76A339BBDA457498E828806A0663419D69140B67235375FF"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Data.Services.Client",
+      "bom-ref": "System.Data.Services.Client",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "EC174441A6DDBD306FD64E69F09EF4BAA8E9B22D654AE77E3BFE8A38463900AA"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Data.Entity",
+      "bom-ref": "System.Data.Entity",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "F4AEC76BAF3311E2385598C9F62C427419B765EF1E863A41F0DD9244259679A8"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "1.0.0.0",
+      "name": "Microsoft.Management.Infrastructure",
+      "bom-ref": "Microsoft.Management.Infrastructure",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "70C6BD74E54A898649022FE18B2292AEBB83BCB409DDC67374DBE642DC89C91C"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Management",
+      "bom-ref": "System.Management",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "32A5BB6A502B49EAE2828D6475E5F1DD622A23F8A5927A4E79FAB1BFE101FFBE"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.DirectoryServices",
+      "bom-ref": "System.DirectoryServices",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "A56E44A3BBA9611411779C2AB5E72951FC5D74997BDFB3C47FA57C60E70D1AE3"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Numerics",
+      "bom-ref": "System.Numerics",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "A1DFA01231F5B2587CA07D8586A062A3713C4E1450F5EB43C031601AB662761B"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Configuration.Install",
+      "bom-ref": "System.Configuration.Install",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "67A9FC4CEDC597B2DD3438146CABF12CE255E4C9DE8FE9BB566ED4D2A121FBBA"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Transactions",
+      "bom-ref": "System.Transactions",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "B51DF9D789C3D34BFFBF5B817B15148A87EB60F69D2BE45E57B25859041F6774"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "Microsoft.CSharp",
+      "bom-ref": "Microsoft.CSharp",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "FB8CCC12D4ED1DA5CA5B73C310011BBC70C9035E14CEA61560F49EEA09C6065F"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Windows.Input.Manipulations",
+      "bom-ref": "System.Windows.Input.Manipulations",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5AB0E72E0DA93A374BF494E860DB0A89C6B28A9392D1B28FD3383A045FB9B699"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.ServiceModel.Internals",
+      "bom-ref": "System.ServiceModel.Internals",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "B829F999B372DC28A2FA412B398E0B9859F49B0B0314BAD5419CD9DC02510063"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "SMDiagnostics",
+      "bom-ref": "SMDiagnostics",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5742870B76ED0D01E51AE04DF161E485CC49A552591161D23C8AFF5202ACB882"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Runtime.Serialization.Formatters.Soap",
+      "bom-ref": "System.Runtime.Serialization.Formatters.Soap",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "A69F31BE37506962D860AC4AAF261988B7354A68BC1878106FC0210B6C7128A1"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Data.SqlXml",
+      "bom-ref": "System.Data.SqlXml",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "527044C3C8669AB4918E2E79DFD1EE49C64D371AFD1F1D85BAE54CFCE85BE54E"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.EnterpriseServices",
+      "bom-ref": "System.EnterpriseServices",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "49F71D5DE1011B7631DE29FAC24C647AC0434C1ABD26C2D49A807EE647664D21"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Web.RegularExpressions",
+      "bom-ref": "System.Web.RegularExpressions",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "B3E85312236DF8A79EC3F3738041DFB0B2B256EDAF28CED9C0CA5178A288FFDD"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.ComponentModel.DataAnnotations",
+      "bom-ref": "System.ComponentModel.DataAnnotations",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5BFC4A1D6030CFEF9AFC9DAFBBFD628BAD6B9B9168BD3A04810611B6255F2A96"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.DirectoryServices.Protocols",
+      "bom-ref": "System.DirectoryServices.Protocols",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "FD0906CB680716553FB0998156187A078F657C6458EB13BDE12651BB201970DB"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.ServiceProcess",
+      "bom-ref": "System.ServiceProcess",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ECB173D185693EBE340CD96862D230646F5FF26E3BFCBAAE15A051CF380757B9"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "Microsoft.Build.Utilities.v4.0",
+      "bom-ref": "Microsoft.Build.Utilities.v4.0",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2A2480292C2689F38709FAB0E222CD35204D4861D2131E80FCA336D030839FBF"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Runtime.Caching",
+      "bom-ref": "System.Runtime.Caching",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "CD476E9109871F18E519D947C581AD68D8FAABAC74ED76F878B034AFEE3A9E49"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "Microsoft.Build.Framework",
+      "bom-ref": "Microsoft.Build.Framework",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3B934E146FACFB23910B883541FF174EE8E81D3D52AB90281BC58BDF52B2A7AD"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "Microsoft.Build.Tasks.v4.0",
+      "bom-ref": "Microsoft.Build.Tasks.v4.0",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4D391F331872558C24144E3A20B15CAB6D234C29CB94FACD58EA4D08E74CCA4C"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Xml.Linq",
+      "bom-ref": "System.Xml.Linq",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "B2C36BAB54B961D6B90E1251857927CAEBC2AAA94D0609DC550A1D0444DC96B1"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.IdentityModel",
+      "bom-ref": "System.IdentityModel",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "A86D573A13B7AB28EF163C457DE3B380427B6801F7FF2CE1F47521884922FF89"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "Microsoft.Transactions.Bridge",
+      "bom-ref": "Microsoft.Transactions.Bridge",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "D87C945C565A8B21B937C8566A293C424EA49B2313F56DEE0240B023DDBCFD55"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.IdentityModel.Selectors",
+      "bom-ref": "System.IdentityModel.Selectors",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "935884ECF46454476846A300B975A236402D7EFFB327BE7F81AE8C6F52F0D64C"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Messaging",
+      "bom-ref": "System.Messaging",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0A29F98FC1502C975D8E8E694EB8D6739EAD8EABE24DFCA20EB1E2036293220E"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Runtime.DurableInstancing",
+      "bom-ref": "System.Runtime.DurableInstancing",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "709040CE51D9AA58CB300E3295D966A44B4E8FF6F905AD07CA0F508CA5898D09"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Net.Http",
+      "bom-ref": "System.Net.Http",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "053BF1755906DE93C20FB17D5E3CA7985147C2BA0B7DC285423A40FBA77B6755"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Data.OracleClient",
+      "bom-ref": "System.Data.OracleClient",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "D9BEA23194BE449DE60A601D33D43D154ADFBEA2A3AEEC634011C12B8E53ED4D"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Drawing.Design",
+      "bom-ref": "System.Drawing.Design",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9CFC2B7A8C48713184E4E50497083C7623FA2017E6D6023E6861C8C092B8319A"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.ServiceModel.Activities",
+      "bom-ref": "System.ServiceModel.Activities",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "A2CBA16293917B9D8B0233DEE8F95432A7C2D7C51864B779E992F20EB1FFE47E"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Activities",
+      "bom-ref": "System.Activities",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0E32FE7655468C584BACF970E71001CE80BBA049FBEB3C1F77470485976A2EE6"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Xaml.Hosting",
+      "bom-ref": "System.Xaml.Hosting",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5AE0C00B05D0782F1DC2D46217EB053DDBB2F73F5ECCC30B56B3AABA3A3C4DAD"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "1.0.0.0",
+      "name": "Microsoft.Management.Infrastructure.Native",
+      "bom-ref": "Microsoft.Management.Infrastructure.Native",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "E94D95944A91472DC6E5B35D877AC885F21473374FABEDAEA9DAC769ADF7CC2B"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "10.0.0.0",
+      "name": "Microsoft.JScript",
+      "bom-ref": "Microsoft.JScript",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "312435790FB1D67B1B9B3DE6400403E8685CC30CBAE251615B8302EDAE28AA4C"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Dynamic",
+      "bom-ref": "System.Dynamic",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "42ED58500A96935A8E4B11FA07F26D29AD7596512CD04E1D27D8FF47C629B572"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Runtime.Remoting",
+      "bom-ref": "System.Runtime.Remoting",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "91AE894397EE1AD22F52DF62FB742DA62966C23CFF0C568024207496AA03C6CE"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "4.0.0.0",
+      "name": "System.Activities.DurableInstancing",
+      "bom-ref": "System.Activities.DurableInstancing",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "F0FCC6509B1B2E5B1694ABC3E77BD8D298D1208BB47B56710FCC65B41AECDE15"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "10.0.0.0",
+      "name": "Microsoft.VisualBasic.Activities.Compiler",
+      "bom-ref": "Microsoft.VisualBasic.Activities.Compiler",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3282478ACE3D5C2B4AC98C95C35F82879E0BA2206C73323F26EB1C65E5823CD3"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "10.0.0.0",
+      "name": "Microsoft.VisualBasic",
+      "bom-ref": "Microsoft.VisualBasic",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1E505AD3BDCB7B4F5DDCC2372FBA8995FD28D04A474129A1A55115835ABB6578"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "version": "10.0.0.0",
+      "name": "Microsoft.VisualC",
+      "bom-ref": "Microsoft.VisualC",
+      "description": "Bibliothèque de plateforme fournie par Windows, non redistribuée. Empreinte du poste de construction.",
+      "type": "library",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0DD5A0FC100EAD1C6FB45F0D591F3C08B5FAECE743E3AA54176F84771986EB42"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "name": "SEC-LAB-Setup",
+      "version": "1.0.0-rc",
+      "type": "application",
+      "bom-ref": "Setup"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "SEC-LAB",
+      "dependsOn": [
+        "mscorlib",
+        "PresentationFramework",
+        "System.Web.Extensions",
+        "System.Management.Automation",
+        "System.Core",
+        "PresentationCore",
+        "WindowsBase",
+        "System",
+        "System.Security",
+        "System.Runtime.Serialization",
+        "System.Windows.Forms",
+        "System.Drawing",
+        "System.IO.Compression"
+      ]
+    },
+    {
+      "ref": "mscorlib",
+      "dependsOn": []
+    },
+    {
+      "ref": "PresentationFramework",
+      "dependsOn": [
+        "mscorlib",
+        "System.Xaml",
+        "WindowsBase",
+        "System",
+        "PresentationCore",
+        "System.Configuration",
+        "System.Xml",
+        "System.Core",
+        "UIAutomationProvider",
+        "UIAutomationTypes",
+        "ReachFramework",
+        "PresentationUI",
+        "System.Printing",
+        "Accessibility",
+        "System.Deployment"
+      ]
+    },
+    {
+      "ref": "System.Web.Extensions",
+      "dependsOn": [
+        "mscorlib",
+        "System.Web",
+        "System.Drawing",
+        "System",
+        "System.Web.Services",
+        "System.Data.Services.Design",
+        "System.Configuration",
+        "System.ServiceModel",
+        "System.Xml",
+        "System.Core",
+        "System.Runtime.Serialization",
+        "System.Design",
+        "System.Data.Linq",
+        "System.Web.ApplicationServices",
+        "System.Data",
+        "System.ServiceModel.Activation",
+        "System.Data.Services.Client",
+        "System.Data.Entity",
+        "System.Windows.Forms"
+      ]
+    },
+    {
+      "ref": "System.Management.Automation",
+      "dependsOn": [
+        "mscorlib",
+        "Microsoft.Management.Infrastructure",
+        "System",
+        "System.Core",
+        "System.Runtime.Serialization",
+        "System.Xml",
+        "System.Management",
+        "System.Configuration",
+        "System.DirectoryServices",
+        "System.Data",
+        "System.Numerics",
+        "System.Security",
+        "System.Configuration.Install",
+        "System.Transactions",
+        "Microsoft.CSharp"
+      ]
+    },
+    {
+      "ref": "System.Core",
+      "dependsOn": [
+        "mscorlib",
+        "System",
+        "System.Xml",
+        "System.Numerics",
+        "System.Security"
+      ]
+    },
+    {
+      "ref": "PresentationCore",
+      "dependsOn": [
+        "mscorlib",
+        "System",
+        "WindowsBase",
+        "System.Xaml",
+        "UIAutomationTypes",
+        "System.Configuration",
+        "System.Windows.Input.Manipulations",
+        "System.Xml",
+        "UIAutomationProvider",
+        "System.Deployment"
+      ]
+    },
+    {
+      "ref": "WindowsBase",
+      "dependsOn": [
+        "mscorlib",
+        "System.Xaml",
+        "System",
+        "Accessibility",
+        "System.Core",
+        "System.Xml",
+        "System.Security",
+        "System.Configuration"
+      ]
+    },
+    {
+      "ref": "System",
+      "dependsOn": [
+        "mscorlib",
+        "System.Configuration",
+        "System.Xml"
+      ]
+    },
+    {
+      "ref": "System.Security",
+      "dependsOn": [
+        "mscorlib",
+        "System",
+        "System.Xml"
+      ]
+    },
+    {
+      "ref": "System.Runtime.Serialization",
+      "dependsOn": [
+        "mscorlib",
+        "System.Xml",
+        "System",
+        "System.ServiceModel.Internals",
+        "SMDiagnostics",
+        "System.Configuration"
+      ]
+    },
+    {
+      "ref": "System.Windows.Forms",
+      "dependsOn": [
+        "mscorlib",
+        "System.Drawing",
+        "System.Security",
+        "System.Xml",
+        "System",
+        "System.Configuration",
+        "System.Core",
+        "Accessibility",
+        "System.Runtime.Serialization.Formatters.Soap",
+        "System.Deployment"
+      ]
+    },
+    {
+      "ref": "System.Drawing",
+      "dependsOn": [
+        "mscorlib",
+        "System",
+        "System.Configuration"
+      ]
+    },
+    {
+      "ref": "System.IO.Compression",
+      "dependsOn": [
+        "mscorlib",
+        "System"
+      ]
+    },
+    {
+      "ref": "System.Xaml",
+      "dependsOn": [
+        "mscorlib",
+        "System",
+        "System.Xml"
+      ]
+    },
+    {
+      "ref": "System.Configuration",
+      "dependsOn": [
+        "mscorlib",
+        "System",
+        "System.Xml",
+        "System.Security",
+        "System.Core"
+      ]
+    },
+    {
+      "ref": "System.Xml",
+      "dependsOn": [
+        "mscorlib",
+        "System",
+        "System.Data.SqlXml",
+        "System.Core",
+        "System.Configuration"
+      ]
+    },
+    {
+      "ref": "UIAutomationProvider",
+      "dependsOn": [
+        "mscorlib",
+        "UIAutomationTypes",
+        "WindowsBase"
+      ]
+    },
+    {
+      "ref": "UIAutomationTypes",
+      "dependsOn": [
+        "mscorlib",
+        "System",
+        "Accessibility",
+        "WindowsBase"
+      ]
+    },
+    {
+      "ref": "ReachFramework",
+      "dependsOn": [
+        "mscorlib",
+        "PresentationCore",
+        "WindowsBase",
+        "System",
+        "System.Printing",
+        "System.Drawing",
+        "System.Xml",
+        "PresentationFramework",
+        "System.Configuration",
+        "System.Security"
+      ]
+    },
+    {
+      "ref": "PresentationUI",
+      "dependsOn": [
+        "mscorlib",
+        "PresentationFramework",
+        "System.Xaml",
+        "System",
+        "WindowsBase",
+        "PresentationCore",
+        "System.Drawing",
+        "System.Windows.Forms",
+        "System.Core",
+        "ReachFramework",
+        "System.DirectoryServices",
+        "System.Printing",
+        "UIAutomationProvider",
+        "System.Security",
+        "UIAutomationTypes"
+      ]
+    },
+    {
+      "ref": "System.Printing",
+      "dependsOn": [
+        "mscorlib",
+        "PresentationFramework",
+        "System",
+        "System.Drawing",
+        "System.Xaml",
+        "System.Xml",
+        "WindowsBase",
+        "ReachFramework",
+        "PresentationCore",
+        "System.Printing"
+      ]
+    },
+    {
+      "ref": "Accessibility",
+      "dependsOn": [
+        "mscorlib"
+      ]
+    },
+    {
+      "ref": "System.Deployment",
+      "dependsOn": [
+        "mscorlib",
+        "System.Security",
+        "System.Xml",
+        "System",
+        "System.Windows.Forms",
+        "System.Drawing",
+        "System.Core",
+        "System.Configuration"
+      ]
+    },
+    {
+      "ref": "System.Web",
+      "dependsOn": [
+        "mscorlib",
+        "System.Drawing",
+        "System",
+        "System.Configuration",
+        "System.Core",
+        "System.Data",
+        "System.Xml",
+        "System.DirectoryServices",
+        "System.EnterpriseServices",
+        "System.Web.RegularExpressions",
+        "System.Design",
+        "System.Web.ApplicationServices",
+        "System.ComponentModel.DataAnnotations",
+        "System.DirectoryServices.Protocols",
+        "System.Security",
+        "System.ServiceProcess",
+        "System.Web.Services",
+        "Microsoft.Build.Utilities.v4.0",
+        "System.Runtime.Caching",
+        "Microsoft.Build.Framework",
+        "Microsoft.Build.Tasks.v4.0",
+        "System.Windows.Forms"
+      ]
+    },
+    {
+      "ref": "System.Web.Services",
+      "dependsOn": [
+        "mscorlib",
+        "System.EnterpriseServices",
+        "System.Xml",
+        "System",
+        "System.Web",
+        "System.Configuration",
+        "System.Design",
+        "System.DirectoryServices",
+        "System.Data"
+      ]
+    },
+    {
+      "ref": "System.Data.Services.Design",
+      "dependsOn": [
+        "mscorlib",
+        "System",
+        "System.Core",
+        "System.Data.Entity",
+        "System.Data.Services.Client",
+        "System.Xml",
+        "System.Xml.Linq",
+        "System.Web",
+        "System.Web.Extensions"
+      ]
+    },
+    {
+      "ref": "System.ServiceModel",
+      "dependsOn": [
+        "mscorlib",
+        "System.Xaml",
+        "System",
+        "System.Core",
+        "System.ServiceModel.Internals",
+        "System.Runtime.Serialization",
+        "System.Configuration",
+        "System.Xml",
+        "SMDiagnostics",
+        "System.IdentityModel",
+        "System.DirectoryServices",
+        "System.Transactions",
+        "Microsoft.Transactions.Bridge",
+        "System.Web.Services",
+        "System.EnterpriseServices",
+        "System.IdentityModel.Selectors",
+        "System.Web.ApplicationServices",
+        "System.Messaging",
+        "System.Xml.Linq",
+        "System.Runtime.DurableInstancing",
+        "System.ServiceProcess",
+        "System.Net.Http",
+        "System.ServiceModel.Activation",
+        "System.Security"
+      ]
+    },
+    {
+      "ref": "System.Design",
+      "dependsOn": [
+        "mscorlib",
+        "System.Drawing",
+        "System",
+        "System.Windows.Forms",
+        "System.Configuration",
+        "System.Web",
+        "System.Data",
+        "System.Xml",
+        "System.Data.OracleClient",
+        "Accessibility",
+        "System.Drawing.Design",
+        "System.Web.RegularExpressions",
+        "System.Runtime.Serialization.Formatters.Soap",
+        "System.Core"
+      ]
+    },
+    {
+      "ref": "System.Data.Linq",
+      "dependsOn": [
+        "mscorlib",
+        "System.Data",
+        "System.Core",
+        "System",
+        "System.Runtime.Serialization",
+        "System.Transactions",
+        "System.Xml",
+        "System.Xml.Linq"
+      ]
+    },
+    {
+      "ref": "System.Web.ApplicationServices",
+      "dependsOn": [
+        "mscorlib",
+        "System",
+        "System.Configuration"
+      ]
+    },
+    {
+      "ref": "System.Data",
+      "dependsOn": [
+        "mscorlib",
+        "System",
+        "System.Xml",
+        "System.Transactions",
+        "System.Core",
+        "System.Configuration",
+        "System.Numerics",
+        "System.Runtime.Caching",
+        "System.EnterpriseServices"
+      ]
+    },
+    {
+      "ref": "System.ServiceModel.Activation",
+      "dependsOn": [
+        "mscorlib",
+        "System.ServiceModel",
+        "System",
+        "System.ServiceModel.Internals",
+        "System.Web",
+        "System.ServiceModel.Activities",
+        "System.Activities",
+        "System.Xaml",
+        "System.Xml.Linq",
+        "System.Xaml.Hosting",
+        "System.Xml",
+        "System.Core",
+        "System.Configuration",
+        "System.Transactions",
+        "System.Net.Http",
+        "SMDiagnostics",
+        "System.Web.RegularExpressions",
+        "System.Runtime.DurableInstancing"
+      ]
+    },
+    {
+      "ref": "System.Data.Services.Client",
+      "dependsOn": [
+        "mscorlib",
+        "System.Xml",
+        "System",
+        "System.Core",
+        "System.Xml.Linq"
+      ]
+    },
+    {
+      "ref": "System.Data.Entity",
+      "dependsOn": [
+        "mscorlib",
+        "System.Core",
+        "System.Data",
+        "System",
+        "System.Runtime.Serialization",
+        "System.ComponentModel.DataAnnotations",
+        "System.Xml",
+        "System.Transactions",
+        "System.Configuration",
+        "System.Xml.Linq"
+      ]
+    },
+    {
+      "ref": "Microsoft.Management.Infrastructure",
+      "dependsOn": [
+        "mscorlib",
+        "System.Core",
+        "Microsoft.Management.Infrastructure.Native",
+        "System"
+      ]
+    },
+    {
+      "ref": "System.Management",
+      "dependsOn": [
+        "mscorlib",
+        "System",
+        "System.Configuration.Install",
+        "Microsoft.JScript"
+      ]
+    },
+    {
+      "ref": "System.DirectoryServices",
+      "dependsOn": [
+        "mscorlib",
+        "System",
+        "System.Xml",
+        "System.Configuration"
+      ]
+    },
+    {
+      "ref": "System.Numerics",
+      "dependsOn": [
+        "mscorlib"
+      ]
+    },
+    {
+      "ref": "System.Configuration.Install",
+      "dependsOn": [
+        "mscorlib",
+        "System",
+        "System.Xml",
+        "System.Runtime.Serialization",
+        "System.Windows.Forms"
+      ]
+    },
+    {
+      "ref": "System.Transactions",
+      "dependsOn": [
+        "mscorlib",
+        "System.Configuration",
+        "System.EnterpriseServices",
+        "System",
+        "System.Xml"
+      ]
+    },
+    {
+      "ref": "Microsoft.CSharp",
+      "dependsOn": [
+        "mscorlib",
+        "System",
+        "System.Core",
+        "System.Dynamic"
+      ]
+    },
+    {
+      "ref": "System.Windows.Input.Manipulations",
+      "dependsOn": [
+        "mscorlib",
+        "System",
+        "System.Core"
+      ]
+    },
+    {
+      "ref": "System.ServiceModel.Internals",
+      "dependsOn": [
+        "mscorlib",
+        "System",
+        "System.Xml"
+      ]
+    },
+    {
+      "ref": "SMDiagnostics",
+      "dependsOn": [
+        "mscorlib",
+        "System.Configuration",
+        "System",
+        "System.ServiceModel.Internals",
+        "System.Xml"
+      ]
+    },
+    {
+      "ref": "System.Runtime.Serialization.Formatters.Soap",
+      "dependsOn": [
+        "mscorlib",
+        "System.Xml"
+      ]
+    },
+    {
+      "ref": "System.Data.SqlXml",
+      "dependsOn": [
+        "mscorlib",
+        "System",
+        "System.Xml"
+      ]
+    },
+    {
+      "ref": "System.EnterpriseServices",
+      "dependsOn": [
+        "mscorlib",
+        "System.Transactions",
+        "System",
+        "System.Xml",
+        "System.DirectoryServices",
+        "System.Runtime.Remoting"
+      ]
+    },
+    {
+      "ref": "System.Web.RegularExpressions",
+      "dependsOn": [
+        "mscorlib",
+        "System"
+      ]
+    },
+    {
+      "ref": "System.ComponentModel.DataAnnotations",
+      "dependsOn": [
+        "mscorlib",
+        "System",
+        "System.Configuration",
+        "System.Core"
+      ]
+    },
+    {
+      "ref": "System.DirectoryServices.Protocols",
+      "dependsOn": [
+        "mscorlib",
+        "System",
+        "System.Xml",
+        "System.DirectoryServices"
+      ]
+    },
+    {
+      "ref": "System.ServiceProcess",
+      "dependsOn": [
+        "mscorlib",
+        "System",
+        "System.Configuration.Install",
+        "System.Windows.Forms",
+        "System.Drawing"
+      ]
+    },
+    {
+      "ref": "Microsoft.Build.Utilities.v4.0",
+      "dependsOn": [
+        "mscorlib",
+        "Microsoft.Build.Framework",
+        "System",
+        "System.Core",
+        "System.Xml"
+      ]
+    },
+    {
+      "ref": "System.Runtime.Caching",
+      "dependsOn": [
+        "mscorlib",
+        "System",
+        "System.Data",
+        "System.Configuration"
+      ]
+    },
+    {
+      "ref": "Microsoft.Build.Framework",
+      "dependsOn": [
+        "mscorlib",
+        "System.Xaml",
+        "System"
+      ]
+    },
+    {
+      "ref": "Microsoft.Build.Tasks.v4.0",
+      "dependsOn": [
+        "mscorlib",
+        "System",
+        "Microsoft.Build.Utilities.v4.0",
+        "Microsoft.Build.Framework",
+        "System.Xml",
+        "System.Core",
+        "System.Windows.Forms",
+        "System.Security",
+        "System.Xaml",
+        "System.Configuration"
+      ]
+    },
+    {
+      "ref": "System.Xml.Linq",
+      "dependsOn": [
+        "mscorlib",
+        "System.Xml",
+        "System",
+        "System.Runtime.Serialization",
+        "System.Core"
+      ]
+    },
+    {
+      "ref": "System.IdentityModel",
+      "dependsOn": [
+        "mscorlib",
+        "System.Runtime.Serialization",
+        "System.Xml",
+        "System",
+        "System.Core",
+        "SMDiagnostics",
+        "System.Configuration",
+        "System.ServiceModel.Internals",
+        "System.Web.ApplicationServices",
+        "System.Security"
+      ]
+    },
+    {
+      "ref": "Microsoft.Transactions.Bridge",
+      "dependsOn": [
+        "mscorlib",
+        "System",
+        "System.ServiceModel",
+        "System.Runtime.Serialization",
+        "SMDiagnostics",
+        "System.Xml",
+        "System.ServiceModel.Internals",
+        "System.Transactions",
+        "System.IdentityModel",
+        "System.Configuration"
+      ]
+    },
+    {
+      "ref": "System.IdentityModel.Selectors",
+      "dependsOn": [
+        "mscorlib",
+        "System",
+        "SMDiagnostics",
+        "System.ServiceModel.Internals",
+        "System.Xml",
+        "System.IdentityModel",
+        "System.Runtime.Serialization"
+      ]
+    },
+    {
+      "ref": "System.Messaging",
+      "dependsOn": [
+        "mscorlib",
+        "System",
+        "System.DirectoryServices",
+        "System.Transactions",
+        "System.Configuration.Install",
+        "System.Xml",
+        "System.Windows.Forms",
+        "System.Drawing"
+      ]
+    },
+    {
+      "ref": "System.Runtime.DurableInstancing",
+      "dependsOn": [
+        "mscorlib",
+        "System.Xml.Linq",
+        "System.ServiceModel.Internals",
+        "System.Transactions",
+        "System.Core",
+        "System.Runtime.Serialization",
+        "System"
+      ]
+    },
+    {
+      "ref": "System.Net.Http",
+      "dependsOn": [
+        "mscorlib",
+        "System",
+        "System.Core"
+      ]
+    },
+    {
+      "ref": "System.Data.OracleClient",
+      "dependsOn": [
+        "mscorlib",
+        "System.Configuration",
+        "System.Data",
+        "System.Transactions",
+        "System",
+        "System.EnterpriseServices"
+      ]
+    },
+    {
+      "ref": "System.Drawing.Design",
+      "dependsOn": [
+        "mscorlib",
+        "System.Drawing",
+        "System",
+        "System.Windows.Forms",
+        "System.Configuration"
+      ]
+    },
+    {
+      "ref": "System.ServiceModel.Activities",
+      "dependsOn": [
+        "mscorlib",
+        "System.Xaml",
+        "System.ServiceModel",
+        "System.Xml.Linq",
+        "System",
+        "System.IdentityModel",
+        "System.Activities",
+        "System.ServiceModel.Internals",
+        "System.Core",
+        "System.Runtime.DurableInstancing",
+        "System.Transactions",
+        "System.Xml",
+        "System.Runtime.Serialization",
+        "System.Configuration",
+        "System.Activities.DurableInstancing"
+      ]
+    },
+    {
+      "ref": "System.Activities",
+      "dependsOn": [
+        "mscorlib",
+        "System.Xaml",
+        "System.Core",
+        "System.ServiceModel.Internals",
+        "Microsoft.VisualBasic.Activities.Compiler",
+        "System",
+        "System.Xml.Linq",
+        "System.Runtime.Serialization",
+        "System.Runtime.DurableInstancing",
+        "System.Transactions",
+        "System.Xml",
+        "Microsoft.VisualBasic"
+      ]
+    },
+    {
+      "ref": "System.Xaml.Hosting",
+      "dependsOn": [
+        "mscorlib",
+        "System.Web",
+        "System.Xaml",
+        "System",
+        "System.Xml",
+        "System.Configuration",
+        "System.ServiceModel.Internals"
+      ]
+    },
+    {
+      "ref": "Microsoft.Management.Infrastructure.Native",
+      "dependsOn": [
+        "mscorlib",
+        "Microsoft.VisualC",
+        "System"
+      ]
+    },
+    {
+      "ref": "Microsoft.JScript",
+      "dependsOn": [
+        "mscorlib",
+        "System",
+        "System.Xml"
+      ]
+    },
+    {
+      "ref": "System.Dynamic",
+      "dependsOn": [
+        "mscorlib",
+        "System.Core",
+        "System"
+      ]
+    },
+    {
+      "ref": "System.Runtime.Remoting",
+      "dependsOn": [
+        "mscorlib",
+        "System",
+        "System.Web",
+        "System.Xml",
+        "System.Runtime.Serialization.Formatters.Soap",
+        "System.DirectoryServices"
+      ]
+    },
+    {
+      "ref": "System.Activities.DurableInstancing",
+      "dependsOn": [
+        "mscorlib",
+        "System.ServiceModel.Internals",
+        "System.Runtime.DurableInstancing",
+        "System.Transactions",
+        "System.Data",
+        "System.Xml.Linq",
+        "System.Activities",
+        "System.Core",
+        "System.Runtime.Serialization",
+        "System",
+        "System.Xml"
+      ]
+    },
+    {
+      "ref": "Microsoft.VisualBasic.Activities.Compiler",
+      "dependsOn": [
+        "mscorlib",
+        "Microsoft.VisualBasic",
+        "System.Core",
+        "System"
+      ]
+    },
+    {
+      "ref": "Microsoft.VisualBasic",
+      "dependsOn": [
+        "mscorlib",
+        "System",
+        "System.Windows.Forms",
+        "System.Deployment",
+        "System.Management",
+        "System.Core",
+        "System.Xml.Linq",
+        "System.Drawing",
+        "System.Runtime.Remoting"
+      ]
+    },
+    {
+      "ref": "Microsoft.VisualC",
+      "dependsOn": [
+        "mscorlib"
+      ]
+    },
+    {
+      "ref": "Setup",
+      "dependsOn": [
+        "SEC-LAB",
+        "mscorlib",
+        "System.Windows.Forms",
+        "System"
+      ]
+    }
+  ]
+}
