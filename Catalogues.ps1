@@ -135,7 +135,13 @@ function Analyze-Inventory {
    $result=Verdict $r $app.name $checked $trusted
    if($app.line -and $result -notin 'Non vérifié','Potentielle' -and $trusted){$script:covered[$app.line]=$true}
    $kev=if($kevIds.ContainsKey($r[1])){'Exploitation documentée par CISA'}elseif($kevIds.Count){'Non listée dans ce cache, exploitation inconnue'}else{'Exploitation inconnue'}
-   $proof="$($app.name) $checked · $($r[1]) · $result"
+   $display=$result -replace "Confirmée par version","Version dans la plage, applicabilité à vérifier"
+   $proof="$($app.name) $checked · $($r[1]) · $display"
+   if($rcBoard){
+    $kind=if($result -eq 'Non vérifié' -or (!$trusted -and $result -eq 'Non applicable')){4}elseif($result -eq 'Non applicable'){2}else{1}
+    $why=if($kind -eq 1){'Plage compatible, contexte à vérifier'}elseif($kind -eq 2){'Version hors de la plage de ce bulletin'}else{'Identité, branche ou contexte insuffisant'}
+    $rcBoard.Add($r[1],$kind,"$($app.name) $checked","$proof · $kev · $($r[10])",$why,$r[7],$r[5],"Examiner le bulletin et le contexte · $($r[9])")
+   }
    $script:matchesLocal+=,[object[]]@($proof,$r[7],$r[6],$kev,$r[9],$r[5],$r[8],$r[10],$r[1],$result,$r[2],$r[3],$r[4],$r[0],$checked)
    if($result -in 'Potentielle','Confirmée par version'){
     $priority=if($kevIds.ContainsKey($r[1])){0}elseif($r[7] -eq 'Élevée'){1}elseif($r[7] -eq 'Faible'){3}else{2}
@@ -252,6 +258,7 @@ function Get-BrowserPatch($name,$ver,$publisher,$scope){
   $info=(Get-Item -LiteralPath $file).VersionInfo
   if($info.CompanyName -cne $publisher -or $info.ProductName -cne $name -or $info.ProductVersion -cne $ver -or $info.OriginalFilename -ine [IO.Path]::GetFileName($file)){return}
   if([version]$ver -lt [version]$fix){return}
+  if($rcBoard){$rcBoard.Add('CVE-2024-7971',2,"$name $ver","Version du fichier concordante · $source",'Seuil corrigé atteint pour cette copie','Non renseignée',$fix,'Vérifier les autres installations')}
   "$name · CVE-2024-7971 · Non applicable selon la version · seuil $fix · $source"
  }catch{return}
 }
@@ -261,7 +268,11 @@ function Get-PatchEvidence($product,$v,$versions){
  else{$id='CVE-2024-21409';$fix='6.0.29';$issue=303}
  $row=@($versions|Where-Object {$_.product -ceq $product -and $_.version -ceq $fix -and $id -cin $_.ids})
  if($row.Count -ne 1){return}
- $verdict=if([version]$v -ge [version]$fix){'Non applicable · seuil corrigé atteint'}else{'Confirmée par version · contexte à vérifier'}
+ $verdict=if([version]$v -ge [version]$fix){'Non applicable · seuil corrigé atteint'}else{'Version dans la plage · contexte à vérifier'}
+ if($rcBoard){
+  $kind=if([version]$v -ge [version]$fix){2}else{1}
+  $rcBoard.Add($id,$kind,".NET $product $v","Fichier et catalogue .NET · $fix",$verdict,'Non renseignée',$fix,'Vérifier les dépendances et la branche')
+ }
  "$id · $verdict · $fix · https://github.com/dotnet/announcements/issues/$issue"
 }
 function Get-RuntimeRecord($name,$publisher,$scope){
@@ -406,34 +417,3 @@ function Feed-Coverage {
   "$name · $($bySource[$name]) · $info"
  }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

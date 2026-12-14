@@ -184,7 +184,41 @@ function Get-Index {
 $sourceInfo='Index NVD absent ou périmé · actualiser les référentiels'
 $software=@{}
 $index=@{}
-function Add-Software($n,$v,$publisher,$line,$channel='Registre'){
+function Compare-LocalFiles($item,$entry){
+ if(!$item.key){return}
+ $relative=@{'7-zip:7-zip'='7-Zip\7z.exe';'mozilla:firefox'='Mozilla Firefox\firefox.exe';'mozilla:thunderbird'='Mozilla Thunderbird\thunderbird.exe';'nodejs:node.js'='nodejs\node.exe';'videolan:vlc_media_player'='VideoLAN\VLC\vlc.exe';'teamviewer:teamviewer'='TeamViewer\TeamViewer.exe'}[[string]$item.key]
+ if(!$relative){return}
+ $rows=@()
+ foreach($root in 'ProgramFiles','ProgramFilesX86'){
+  try{
+   $dir=[Environment]::GetFolderPath($root)
+   if(!$dir -or $dir -notmatch '^[A-Za-z]:\\'){continue}
+   $path=[IO.Path]::Combine($dir,$relative)
+   $parent=[IO.Path]::GetDirectoryName($path)
+   for($part=$parent;$part;$part=[IO.Path]::GetDirectoryName($part)){
+    if([IO.Directory]::Exists($part) -and ([IO.File]::GetAttributes($part) -band 1024)){throw 'Lien'}
+   }
+   if(![IO.File]::Exists($path)){continue}
+   if([IO.File]::GetAttributes($path) -band 1024){throw 'Lien'}
+   $stream=[IO.File]::OpenRead($path)
+   try{
+    $pe=[ReviewIndex]::Machine($stream)
+    $info=[Diagnostics.FileVersionInfo]::GetVersionInfo($path)
+    $fileVersion='{0}.{1}.{2}.{3}' -f $info.FileMajorPart,$info.FileMinorPart,$info.FileBuildPart,$info.FilePrivatePart
+    $commercial=if($info.ProductVersion -match '^\d+(\.\d+){1,3}$'){$info.ProductVersion}else{'?'}
+    $sign=if([Trust]::Offline($path) -eq 0){'signature valide hors ligne'}else{'signature non établie'}
+    if(![ReviewIndex]::Matches($item.version,$fileVersion,$item.arch,$pe) -or ($commercial -ne '?' -and ![ReviewIndex]::Matches($item.version,$commercial,$item.arch,$pe))){$item.disputed=$true}
+    $rows+="$root\$relative · PE $pe · fichier $fileVersion · produit $commercial · $sign"
+    if($pe){$rcBoard.Embedded($parent,$pe,$item.key)}
+   }finally{$stream.Dispose()}
+  }catch{$item.disputed=$true;$rows+='Lecture incomplète'}
+ }
+ if(!$rows){$item.disputed=$true;$rows+='Fichier absent du dossier usuel, entrée résiduelle possible ou emplacement personnalisé'}
+ $msi=if($entry.GetValue('WindowsInstaller',0,'DoNotExpandEnvironmentNames') -eq 1 -and $entry.PSChildName -match '^\{[a-f0-9-]{36}\}$'){'MSI déclaré'}else{'registre'}
+ $item.disk=" · $msi · "+($rows -join ' / ')+' · utilisation non établie'
+ if($item.disputed){$rcBoard.Add('',4,$item.label,$item.disk,'Présence ou concordance à vérifier','Non renseignée','Inconnue','Vérifier le chemin et la version auprès du fournisseur')}
+}
+function Add-Software($n,$v,$publisher,$line,$channel='Registre',$regEntry=$null){
  $name=Normalize-Label $n
  $pub=Normalize-Label $publisher
  if(!$name){$name='Libellé masqué'}
@@ -218,11 +252,12 @@ function Add-Software($n,$v,$publisher,$line,$channel='Registre'){
  if($key -and $decision -eq 'Validée'){$confidence='Validée localement'}
  if($cross -like 'Conflit*'){$confidence='Ambiguë';$key=$null}
  if(!$script:software.ContainsKey($identity)){
-  $script:software[$identity]=[pscustomobject]@{parent=$null;name=$name;label=$label;channel=$channel;confidence=$confidence;token=$token;proposed=$initialKey;publisher=$pub;version=$v;key=$key;arch=$arch;edition=$edition;lines=@();count=0}
+  $script:software[$identity]=[pscustomobject]@{disk="";disputed=$false;parent=$null;name=$name;label=$label;channel=$channel;confidence=$confidence;token=$token;proposed=$initialKey;publisher=$pub;version=$v;key=$key;arch=$arch;edition=$edition;lines=@();count=0}
  }
  if(!$key){$script:software[$identity].label=$line;$script:software[$identity].publisher=''}
  $item=$script:software[$identity]
  if($cross -like 'Conflit*'){$item.key=$null;$item.confidence='Ambiguë';$item.channel=$channel}
+ if($regEntry -and $rcBoard -and !$item.disk){Compare-LocalFiles $item $regEntry}
  $item.lines+=$line;$item.count++
 }
 function Show-Coverage {
@@ -233,6 +268,8 @@ function Show-Coverage {
  $script:cases=[Collections.Generic.List[object]]::new()
  $potentials=0;$excluded=0;$pending=[Collections.Generic.List[string]]::new()
  $identified=0;$catalogued=0;$assessed=0;$generic=0;$entries=0;$details=[Collections.Generic.List[string]]::new();$lines=@();$entire=0;$reviewRows=@();$ambiguity=0;$exactCpe=0;$purls=0;$specific=0;$manual=0
+ $reported=@{}
+ foreach($a in $matchesLocal){if($a[9] -in 'Potentielle','Confirmée par version'){$reported[$a[8]]=$true}}
  $github=@{};$osv=@{}
  foreach($feed in 'GitHub','OSV'){
   $catalog=Read-Catalog $feed
@@ -249,6 +286,8 @@ function Show-Coverage {
   if($known){$identified++}
   $old=$app.confidence -ne 'Ambiguë' -and @($app.lines|Where-Object {$covered.ContainsKey($_)}).Count -gt 0
   $unresolved=0;$matchesFound=0;$outside=0
+  $isVc=$app.key -eq 'microsoft:visual_c\+\+_redistributable'
+  $vcRank=0;$separateAlerts=0
   $valid=$false;$available=$known -and $index.ContainsKey($app.key)
   if($available){
    $catalogued++
@@ -276,9 +315,20 @@ function Show-Coverage {
      $reason=if($result.rank -eq 2){'Contexte non établi, conserver pour revue'}elseif($id -eq 'CVE-2025-11001'){'Journal 7-Zip, correction 25.00'}elseif($result.rank -eq 1){'Version hors de toutes les branches locales'}else{'Piste à confirmer'}
      $script:cases.Add([pscustomobject]@{Produit=$app.name;Version=$app.version;CVE=$id;Avant='Indéterminée';Apres=$reason;Branches=($evidence[$id] -join ' / ')})
     }
-    if($result.rank -eq 2){$unresolved++;continue}
+    if($isVc -and $id -eq 'CVE-2024-43590'){$vcRank=$result.rank}
+    $product="$($app.label) · $($app.arch)"
+    $ruleProof="NVD · $($app.key) · version $($app.version) · $($app.confidence) $($app.disk) · exact $($rule.exact) · min $($rule.lo) inclus $($rule.loEq) · max $($rule.hi) inclus $($rule.hiEq)"
+    $custom=$isVc -and $id -eq 'CVE-2024-43590'
+    if($result.rank -eq 2 -or ($result.rank -eq 1 -and $app.disputed)){
+     if($rcBoard -and !$custom){$rcBoard.Add($id,4,$product,$ruleProof,'Contexte, version ou architecture indéterminé','Non renseignée','Inconnue','Vérifier le bulletin et les dépendances')}
+     $unresolved++;continue
+    }
     $valid=$true
-    if($result.rank -eq 1){$outside++;continue}
+    if($result.rank -eq 1){
+     if($rcBoard -and !$custom){$rcBoard.Add($id,2,$product,$ruleProof,'Version ou plateforme déclarée hors des branches locales. Autres copies non évaluées','Non renseignée','Inconnue','Vérifier les copies non inventoriées')}
+     $outside++;continue
+    }
+    $epss=$null
     $clues='NVD';$status='Potentielle';$fix='non déterminée'
     $lo=if($rule.lo){$rule.lo}else{'—'}
     $hi=if($rule.hi){$rule.hi}else{'—'}
@@ -290,7 +340,7 @@ function Show-Coverage {
       $seven=$historyIndex.Hint('seven42',$id)
       if($seven){
        $fix="journal 7-Zip "+$seven.Split('|')[0]
-       if($seven.EndsWith('|x86') -and $app.arch -eq 'x64'){$status='Non applicable · restriction 32 bits du bulletin'}
+       if(!$app.disputed -and $seven.EndsWith('|x86') -and $app.arch -eq 'x64'){$status='Non applicable · restriction 32 bits du bulletin'}
       }
      }
      if($app.key -eq 'python:python'){
@@ -305,15 +355,34 @@ function Show-Coverage {
     if($osv.ContainsKey($id)){$clues+=' · OSV'}
     if($rule.vector){$clues+=" · vecteur $($rule.vector) · privilèges $($rule.privileges)"}
     if($status -eq 'Potentielle'){
+     if(!$custom -and !$reported.ContainsKey($id)){$separateAlerts++;$reported[$id]=$true}
      $matchesFound++;$potentials++
      if($epss -and $epss -match '^(\d+)' -and [int]$Matches[1] -ge 10 -and $rule.privileges -eq 'NONE'){$level=1;$clues+=' · revue prioritaire, exposition locale inconnue'}
      if($kevIds.ContainsKey($id)){$kevCount++;$clues+=' · CISA KEV';$level=1}
     }else{$excluded++;$outside++}
+    if($rcBoard -and !$custom){
+     $kind=if($status -eq 'Potentielle'){1}else{2}
+     $reason=if($kind -eq 1){'Plage compatible, exposition non démontrée'}else{$status}
+     $rcBoard.Add($id,$kind,$product,"$ruleProof · $clues",$reason,'Non renseignée',$fix,'Vérifier le bulletin éditeur et les rétroportages')
+    }
     if($details.Count -lt 600){$details.Add("$($app.label) · $id · $status · $range · $clues · correctif $fix · https://nvd.nist.gov/vuln/detail/$id")}
    }
    if($valid){foreach($line in $app.lines){$script:covered[$line]=$true}}
-   if($matchesFound){
-    Risk $level "À confirmer · $($app.name) · $($app.version)" "$matchesFound CVE potentielles dont $kevCount KEV · détails dans Vulnérabilités" 'Exposition locale et compilation à vérifier' 'Vérifier la branche et les rétroportages avec le fournisseur' 'Régression possible' 'Conserver les versions et les dépendances' 'Restaurer la version validée'
+   if($separateAlerts){
+    Risk $level "À confirmer · $($app.name) · $($app.version)" "$separateAlerts nouvelles pistes CVE · détails et autres versions dans Vulnérabilités" 'Exposition locale et compilation à vérifier' 'Vérifier la branche et les rétroportages avec le fournisseur' 'Régression possible' 'Conserver les versions et les dépendances' 'Restaurer la version validée'
+   }
+  }
+  if($isVc -and $rcBoard){
+   # Published installer interval only. Never compare a DLL against a package bound.
+   $v=Parse-Numeric $app.version
+   if($v){
+    $embedded=if($v -ge [version]'10.0.0.0' -and $v -lt [version]'14.40.33816.0'){3}else{1}
+    $origin=if($vcRank){'Microsoft et NVD local'}else{'Microsoft · fiche embarquée'}
+    if(!$vcRank){$vcRank=$embedded;if($embedded -eq 3){$potentials++;$matchesFound++};$old=$true;foreach($line in $app.lines){$script:covered[$line]=$true}}
+    $rcBoard.Visual($app.arch,$app.version,$vcRank,$origin)
+    if($vcRank -eq 3 -and $embedded -eq 3){
+     Risk 2 'À confirmer · Visual C++ · CVE-2024-43590' 'Installateur · une ou plusieurs entrées dans la plage publiée' 'Exposition locale non établie' 'Examiner les preuves par architecture dans Vulnérabilités' 'Dépendances applicatives' 'Recenser les applications dépendantes' 'Conserver les paquets validés'
+    }
    }
   }
   if($valid){$generic++}
@@ -339,6 +408,7 @@ function Show-Coverage {
     }
     if($source){$next+=" · $source"}
    }
+   if($rcBoard){$rcBoard.Add('',3,$app.label,"$($app.channel) · $($app.confidence) · $($app.token)",$state,'Non évaluée','Inconnue',$next)}
    $pending.Add("$($app.label) · $state · $next")
   }
   $locator=if($known -and $app.key -notlike 'local:*' -and (Parse-Numeric $app.version)){"pkg:generic/$([uri]::EscapeDataString($app.key.Split(':')[0]))/$([uri]::EscapeDataString($app.key.Split(':')[1].Replace('\','')))@$($app.version)"}else{''}
@@ -356,6 +426,9 @@ function Show-Coverage {
  if($script:cases.Count){Note 'Réexamen des conditions NVD' @($script:cases|ForEach-Object {"$($_.Produit) $($_.Version) · $($_.CVE) · $($_.Apres) · $($_.Branches)"})}
  Note 'Portée directe et héritée' @("$assessed produits directement évalués · 0 par héritage seul · $($linked.Count) liens probables. Un bundle concordant ne prouve pas l’applicabilité de son bulletin à chaque composant.")
  if($pending.Count){Note 'Non évalués · démarches de vérification' ($pending.ToArray())}
+ if($rcBoard){
+  $potentials=@($rcBoard.List()|Where-Object {$_.Id -and $_.Status -eq 1}|ForEach-Object {$_.Id}|Sort-Object -Unique).Count
+ }
  $script:potentialCount=$potentials;$script:identityCount=$identified;$script:catalogCount=$catalogued;$script:evaluationCount=$assessed;$script:productCount=$total
  Note 'Couverture des produits' @("$entries inscriptions · $total produits et versions distincts · $identified identifiés · $catalogued avec fiche CPE dans l’index · $generic évalués par plage NVD simple · $assessed évalués au moins partiellement toutes sources confondues · $entire évalués sur toutes les plages NVD locales · $($total-$assessed) non évalués",$sourceInfo,'Les vérifications historiques et les plages ne garantissent pas la sécurité du produit. Une condition non comprise reste indéterminée.')
  if($total){
@@ -423,38 +496,3 @@ function Sync-Delta {
  if((Read-Delta).date -ne $stamp){throw 'Relecture'}
  "NVD différentiel validé · $total fiches reçues · $($fresh.Count) règles locales · borne UTC $($obj.until)"
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

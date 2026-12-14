@@ -23,6 +23,7 @@ partial class PanelWindow {
   return row.Module==1;
  }
  void Choose(int code){
+  if(r.Findings!=null&&(code==8||code==9)){page=2;findingFilter=-1;FilterFindings(code-8);return;}
   page=0;selection=selection==code?-1:code;query.Clear();filter.SelectedIndex=0;
   Render();viewport.ScrollToTop();
  }
@@ -65,8 +66,9 @@ partial class PanelWindow {
   string health=failed>0?failed+" écarts":protections.Length==0?"Inconnu":unknown>0?"Partiel":protections.Length+" vérifiées";
   summary.Children.Add(Metric(6,"Problèmes détectés",r.Risks.ToString(),ink));
   summary.Children.Add(Metric(7,"Corrections exécutables",r.Rows.Count(x=>Shows(x,7)).ToString(),muted));
-  summary.Children.Add(Metric(8,"CVE confirmées",r.Rows.Count(x=>Shows(x,8)).ToString(),ink));
-  summary.Children.Add(Metric(9,"CVE à vérifier",r.Potential.HasValue?r.Potential.Value.ToString():"—",ColorOf("#F4D568")));
+  Func<int,string> countText=n=>n==0&&!r.Rows.Any(x=>x.Title=="Couverture des produits")?"—":n.ToString()+(r.Incomplete?"*":"");
+  summary.Children.Add(Metric(8,"CVE confirmées",r.Findings==null?r.Rows.Count(x=>Shows(x,8)).ToString():countText(r.Findings.Where(x=>x.Status==0).Select(x=>x.Id).Distinct().Count()),ink));
+  summary.Children.Add(Metric(9,"CVE à vérifier",r.Potential.HasValue?countText(r.Potential.Value):"—",ColorOf("#F4D568")));
   summary.Children.Add(Metric(10,"Protections Windows",health,failed>0?ColorOf("#FF985A"):mint));
   body.Children.Add(summary);
   var bar=new DockPanel();
@@ -181,8 +183,3 @@ partial class PanelWindow {
   decisions=prior;Render();
  }
 }
-
-
-
-
-

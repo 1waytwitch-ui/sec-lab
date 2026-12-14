@@ -1,3 +1,5 @@
+> Référence historique. Ces mesures ne certifient pas les fichiers RC.2.
+
 # Qualification antérieure du moteur · 1.0.0 RC
 14 décembre 2026 • Windows x64 • Engineered by Pigeon chanceux
 

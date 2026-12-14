@@ -30,3 +30,8 @@ $again.Rows+=[Row]@{Title='Defender';Level=1;Module=7;Detail='preuve'}
 if([SecurityScore]::Evaluate($again,$base).Value -ne 74){throw 'Doublon'}
 if((New-ScoreTest 89 Defender 1 '' $base).Score.Explanation -match '100 →'){throw 'Périmètre'}
 'OK indice SL-1 · confiance, criticité, doublons, historique et contexte'
+
+$vc=New-ScoreTest 90 'À confirmer · Visual C++ · CVE-2024-43590' 2
+$vc.Rows+=[Row]@{Title='À confirmer · Visual C++ · CVE-2024-43590';Level=2;Module=7;Detail='seconde architecture'}
+if($vc.Score.Value -ne 97 -or [SecurityScore]::Evaluate($vc,$base).Value -ne 97){throw 'Double impact VC++'}
+'OK SL-1 · une même cause Visual C++ sur deux architectures'

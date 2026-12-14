@@ -72,6 +72,10 @@ $ix=0
 foreach($proof in $browserMap.Values|Sort-Object){$ix++;Note "Preuve éditeur $ix" $proof}
 $inventory=@($sections[$area]['Inventaire · registre de désinstallation'])
 if($states['Inventaire · registre de désinstallation'] -ne 'Mesuré'){$inventory=@();$covered=@{}}
+if($rcBoard){
+ $rcBoard.Collect()
+ Note 'Visual C++ · DLL système, WinSxS et privées' ($rcBoard.Inventory())
+}
 if($inventory.Count){$index=Get-Index;Show-Coverage}
 $sections[$area]['Inventaire · registre de désinstallation']=@(foreach($line in $inventory){
  $state=if($covered.ContainsKey($line)){'Partiellement évalué'}elseif($line -like '#*'){'Non évalué'}else{'Identifié sans règle vérifiée'}
@@ -89,29 +93,3 @@ $rows=@(foreach($a in $sections.Keys){
  }
 })
 [pscustomobject]@{Potential=$script:potentialCount;Measured=$measured;Unknown=$unknown;Covered=$covered.Count;Total=$inventory.Count;Rows=@($issues)+$rows;Stamp=(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')}|ConvertTo-Json -Depth 6 -Compress
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

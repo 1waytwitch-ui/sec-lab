@@ -81,3 +81,11 @@ Le collecteur et les réparations Windows sont exclus de ce binaire. Les diagnos
 ## Surveillance manuelle
 
 Désactivée au démarrage. Dans Monitoring, choisir Démarrer la surveillance. Une seule copie 1.0.0 peut surveiller le poste. Arrêter la surveillance annule la programmation et demande l’interruption du relevé. La fermeture attend le retour des appels Windows en cours. Une écriture déjà commencée se termine. Aucun mode de recette 24 h.
+
+## RC.2
+
+Les quatre compteurs de la page Vulnérabilités filtrent les CVE confirmées, à vérifier ou écartées et les produits non évalués. Dépliez les détails pour copier le lien officiel. Le rapport HTML propose aussi un lien direct. Pour Visual C++, comparez séparément le paquet déclaré et les copies de DLL observées par architecture. Une version seule ne confirme aucune CVE. Installation utilisateur dans `Programs\SEC LAB\1.0.0-rc.2`.
+
+Une même CVE est comptée une fois dans les filtres. Un cas ouvert reste visible même si une autre copie est écartée. Les observations complémentaires ne créent pas de pénalité supplémentaire dans SL-1. La confiance reste distincte. Une collecte absente ou tronquée limite les conclusions. Les anciens rapports nécessitent un nouvel audit volontaire pour remplir les fiches.
+
+Pour 7-Zip, Firefox, Thunderbird, Node.js, VLC et TeamViewer, le contrôle cible les chemins usuels sous Program Files et les DLL voisines. Un indicateur MSI du registre ne valide pas le paquet. Une signature vérifiée hors ligne ne démontre ni utilisation ni correction. Les dossiers personnalisés peuvent échapper au contrôle.

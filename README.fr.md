@@ -2,11 +2,13 @@
 
 <p align="center"><a href="README.md">English</a> · <a href="README.fr.md">Français</a></p>
 
-# SEC LAB 1.0.0 · Release Candidate 1
+# SEC LAB 1.0.0 · Release Candidate 2
 
-**Windows x64 · Local first · MIT · v1.0.0-rc.1**
+**Windows x64 · Local first · MIT · v1.0.0-rc.2**
 
 SEC LAB aide à examiner les protections Windows et les vulnérabilités possibles avant une opération sensible. Cette version candidate non signée est destinée à l’évaluation. La diffusion publique reste soumise à autorisation.
+
+Les quatre compteurs de la page Vulnérabilités filtrent les CVE confirmées, à vérifier ou écartées et les produits non évalués. Dépliez les détails pour copier le lien officiel. Le rapport HTML propose aussi un lien direct. Pour Visual C++, comparez séparément le paquet déclaré et les copies de DLL observées par architecture. Une version seule ne confirme aucune CVE.
 
 ## Fonctions disponibles
 
@@ -26,7 +28,7 @@ La couverture CVE est partielle. Aucun audit indépendant ni signature numériqu
 
 ## Évaluer la RC
 
-La [publication prévue](https://github.com/1waytwitch-ui/sec-lab/releases/tag/v1.0.0-rc.1) et le [futur site](https://1waytwitch-ui.github.io/sec-lab/) peuvent être indisponibles. Comparer les SHA-256 avec une référence fiable obtenue séparément. Extraire entièrement le ZIP dans un dossier local privé. Ouvrir SEC-LAB.exe en compte standard sous Windows 11 x64 avec Windows PowerShell 5.1 et .NET Framework 4.8 ou supérieur. L’option `--portable` conserve les données près du programme. Setup installe le même exécutable et LICENSE pour l’utilisateur courant.
+La [publication prévue](https://github.com/1waytwitch-ui/sec-lab/releases/tag/v1.0.0-rc.2) et le [futur site](https://1waytwitch-ui.github.io/sec-lab/) peuvent être indisponibles. Comparer les SHA-256 avec une référence fiable obtenue séparément. Extraire entièrement le ZIP dans un dossier local privé. Ouvrir SEC-LAB.exe en compte standard sous Windows 11 x64 avec Windows PowerShell 5.1 et .NET Framework 4.8 ou supérieur. L’option `--portable` conserve les données près du programme. Setup installe le même exécutable et LICENSE pour l’utilisateur courant.
 
 [Compilation et vérification](Build.md) · [SBOM](SBOM.cdx.json) · [Guide](Guide.md) · [Méthode](Methode.md) · [Confidentialité](docs/PRIVACY-TECHNICAL.md) · [Signalement](docs/SECURITY-TECHNICAL.md) · [Composants tiers](Dependances.md)
 
@@ -35,3 +37,5 @@ La [publication prévue](https://github.com/1waytwitch-ui/sec-lab/releases/tag/v
 Engineered by Pigeon chanceux
 
 [MIT](LICENSE) · Copyright (c) 2026 Pigeon chanceux
+
+Pour 7-Zip, Firefox, Thunderbird, Node.js, VLC et TeamViewer, le contrôle cible les chemins usuels sous Program Files et les DLL voisines. Un indicateur MSI du registre ne valide pas le paquet. Une signature vérifiée hors ligne ne démontre ni utilisation ni correction. Les dossiers personnalisés peuvent échapper au contrôle.

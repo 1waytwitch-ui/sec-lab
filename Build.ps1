@@ -21,6 +21,6 @@ $errors=$null
 if($errors){throw ($errors.Message -join ',')}
 if($body -match '(?i)[a-z]:\\users\\|[CD]:\\|S-1-5-2[1]-\d+-|20\d{6}-\d{6}-\d{3}'){throw 'Référence locale'}
 Set-Content Engine.txt $body -Encoding UTF8
-& "$fx\csc.exe" /nologo /target:winexe /platform:x64 /optimize+ /win32icon:SEC-LAB.ico /win32manifest:Display.manifest /out:SEC-LAB.exe /resource:Engine.txt,Engine @refs Engine.cs Score.cs Activity.cs Start.cs Panel.cs Repair.cs Dashboard.cs Remediation.cs Trust.cs Legacy.cs History.cs Dependencies.cs Dictionary.cs Advisories.cs /r:System.IO.Compression.dll /r:System.Runtime.Serialization.dll /r:System.Xml.dll
+& "$fx\csc.exe" /nologo /target:winexe /platform:x64 /optimize+ /win32icon:SEC-LAB.ico /win32manifest:Display.manifest /out:SEC-LAB.exe /resource:Engine.txt,Engine @refs Engine.cs Review.cs Findings.cs Score.cs Activity.cs Start.cs Panel.cs Repair.cs Dashboard.cs Remediation.cs Trust.cs Legacy.cs History.cs Dependencies.cs Dictionary.cs Advisories.cs /r:System.IO.Compression.dll /r:System.Runtime.Serialization.dll /r:System.Xml.dll
 if($LASTEXITCODE){throw 'Compilation'}
 Get-FileHash SEC-LAB.exe|Select-Object -ExpandProperty Hash

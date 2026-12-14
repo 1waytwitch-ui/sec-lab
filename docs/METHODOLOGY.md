@@ -32,3 +32,9 @@ evidence of security.
 - Proportionate recommendations for sensitive operations
 
 Eleven SL-1 assertions passed in the reference tests. See [method and thresholds (FR)](../Methode.md) and [synthetic tests](../ScoreTests.ps1).
+
+## RC.2
+
+SL-1 and confidence remain separate. Repeated DLL observations add no extra deductions. Open evidence takes precedence over scoped exclusions for the same CVE. Missing data never proves safety.
+
+For 7-Zip, Firefox, Thunderbird, Node.js, VLC and TeamViewer, the audit checks selected Program Files locations and adjacent runtime DLLs. Registry MSI markers, offline signatures and PE versions do not prove use or patch status.

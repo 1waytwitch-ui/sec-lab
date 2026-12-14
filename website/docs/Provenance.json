@@ -1,8 +1,8 @@
 {
-  "product": "SEC LAB 1.0.0-rc.1",
+  "product": "SEC LAB 1.0.0-rc.2",
   "signed": false,
   "attested": false,
   "description": "Emplacement prévu après autorisation. Les empreintes de construction sont produites hors de l’archive source.",
-  "releaseProvenance": "https://github.com/1waytwitch-ui/sec-lab/releases/download/v1.0.0-rc.1/Provenance.json",
-  "manifest": "https://github.com/1waytwitch-ui/sec-lab/releases/download/v1.0.0-rc.1/SHA256SUMS.txt"
+  "releaseProvenance": "https://github.com/1waytwitch-ui/sec-lab/releases/download/v1.0.0-rc.2/Provenance.json",
+  "manifest": "https://github.com/1waytwitch-ui/sec-lab/releases/download/v1.0.0-rc.2/SHA256SUMS.txt"
 }

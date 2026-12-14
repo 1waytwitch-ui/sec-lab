@@ -128,11 +128,11 @@ Probe 'Inventaire · registre de désinstallation' {
      $script:observed+=[pscustomobject]@{name=$canonical;line="$product · $v · $(Fingerprint $n)";version=$v;validPublisher=$valid;trusted=$valid -and $base -ne 'HKCU:\SOFTWARE'}
     }
     $line="$product · $v · "+(Fingerprint $n)
-    Add-Software $n $v $publisher $line (Get-Channel $entry)
+    Add-Software $n $v $publisher $line (Get-Channel $entry) $entry
     $line
    }else{
     $line="#$(Fingerprint $n) · $v"
-    Add-Software $n $v ($entry.GetValue('Publisher',$null,'DoNotExpandEnvironmentNames')) $line (Get-Channel $entry)
+    Add-Software $n $v ($entry.GetValue('Publisher',$null,'DoNotExpandEnvironmentNames')) $line (Get-Channel $entry) $entry
     if($record -and !$runtimeMap.ContainsKey($record.package)){
      $script:runtimeMap[$record.package]=$record.message
      if($record.verified){$script:covered[$line]=$true}
@@ -247,32 +247,3 @@ Probe 'Pilotes système · métadonnées' {
   "$(Fingerprint $driver.Name) · $($driver.Length) · $($driver.LastWriteTimeUtc.Ticks)"
  }
 } -Stable
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

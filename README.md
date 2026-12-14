@@ -2,11 +2,13 @@
 
 <p align="center"><a href="README.md">English</a> · <a href="README.fr.md">Français</a></p>
 
-# SEC LAB 1.0.0 · Release Candidate 1
+# SEC LAB 1.0.0 · Release Candidate 2
 
-**Windows x64 · Local first · MIT · v1.0.0-rc.1**
+**Windows x64 · Local first · MIT · v1.0.0-rc.2**
 
 SEC LAB is a French-language desktop application that helps you review Windows protections, installed software and potential vulnerabilities before sensitive work. This unsigned candidate is intended for evaluation. Public distribution is pending approval.
+
+Use the four Vulnerabilities counters to filter confirmed CVEs, pending reviews, scoped exclusions and unevaluated products. Expand details to copy an official link. Visual C++ package and DLL evidence is separated by architecture. A version match alone never confirms a CVE.
 
 ## What you can do
 
@@ -26,7 +28,7 @@ CVE coverage is partial. No independent audit or digital signature is available.
 
 ## Evaluate the candidate
 
-The [planned release](https://github.com/1waytwitch-ui/sec-lab/releases/tag/v1.0.0-rc.1) and [future site](https://1waytwitch-ui.github.io/sec-lab/) may be unavailable. Verify SHA-256 against a separately trusted manifest before opening a file. Extract the full portable ZIP in a private local folder. Run SEC-LAB.exe as a standard user on Windows 11 x64 with Windows PowerShell 5.1 and .NET Framework 4.8 or later. Use `--portable` to keep data next to the executable. Setup installs the same executable and LICENSE for the current user.
+The [planned release](https://github.com/1waytwitch-ui/sec-lab/releases/tag/v1.0.0-rc.2) and [future site](https://1waytwitch-ui.github.io/sec-lab/) may be unavailable. Verify SHA-256 against a separately trusted manifest before opening a file. Extract the full portable ZIP in a private local folder. Run SEC-LAB.exe as a standard user on Windows 11 x64 with Windows PowerShell 5.1 and .NET Framework 4.8 or later. Use `--portable` to keep data next to the executable. Setup installs the same executable and LICENSE for the current user.
 
 [Build and verify](Build.md) · [SBOM](SBOM.cdx.json) · [User guide (FR)](Guide.md) · [Method](docs/METHODOLOGY.md) · [Privacy](PRIVACY.md) · [Report a security issue](SECURITY.md) · [Third-party components](Dependances.md)
 
@@ -35,3 +37,5 @@ The [planned release](https://github.com/1waytwitch-ui/sec-lab/releases/tag/v1.0
 Engineered by Pigeon chanceux
 
 [MIT](LICENSE) · Copyright (c) 2026 Pigeon chanceux
+
+For 7-Zip, Firefox, Thunderbird, Node.js, VLC and TeamViewer, the audit checks selected Program Files locations and adjacent runtime DLLs. Registry MSI markers, offline signatures and PE versions do not prove use or patch status.

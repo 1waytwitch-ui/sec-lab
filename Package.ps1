@@ -60,6 +60,8 @@ New-Distribution 'SEC-LAB-Sources-1.0.0.zip' @(
  'Dictionary.cs',
  'Display.manifest',
  'Engine.cs',
+ 'Review.cs',
+ 'Findings.cs',
  'Entree.ps1',
  'Extension.ps1',
  'Fonctions.ps1',

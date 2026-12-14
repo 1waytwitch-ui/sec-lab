@@ -9,7 +9,7 @@ using System.Threading;
 using System.Reflection;
 using System.Runtime.InteropServices;
 [assembly:AssemblyVersion("1.0.0.0")]
-[assembly:AssemblyInformationalVersion("1.0.0-rc.1")]
+[assembly:AssemblyInformationalVersion("1.0.0-rc.2")]
 [assembly:AssemblyCompany("Pigeon chanceux")]
 [assembly:AssemblyProduct("SEC LAB")]
 static class Start {
@@ -40,6 +40,8 @@ static class Start {
     var report=Engine.Audit(false);auditWatch.Stop();
     var file=Store.History("audit").First();
     var read=Store.Read(file);
+    if(read.Rows.Any(x=>x.Title=="Inventaire · registre de désinstallation"&&x.State=="Erreur de collecte"))throw new InvalidDataException("Inventaire");
+     if(read.Findings==null||!read.Rows.Any(x=>x.Title=="Visual C++ · DLL système, WinSxS et privées"))throw new InvalidDataException("Preuves");
     if(read.Score==null||read.Score.Method!="SL-1"||read.Score.Heading!=report.Score.Heading||!read.Html().Contains("SL-1"))throw new InvalidDataException("Indice");
     if(Trust.CheckUpdate(Store.Exe).IndexOf("verrouillées")<0||Trust.Offline(Store.Exe)==0)throw new InvalidDataException("Signature");
     if(HistoryIndex.Combine("AND",new[]{1,0},false)!=0||HistoryIndex.Combine("OR",new[]{1,-1},false)!=1||HistoryIndex.Combine("AND",new[]{1,-1},true)!=1||HistoryIndex.Combine("X",new[]{1},false)!=0)throw new InvalidDataException("Conditions");

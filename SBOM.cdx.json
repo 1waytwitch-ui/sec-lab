@@ -1,11 +1,11 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "version": 2,
+  "version": 3,
   "metadata": {
     "component": {
       "name": "SEC LAB",
-      "version": "1.0.0-rc.1",
+      "version": "1.0.0-rc.2",
       "type": "application",
       "bom-ref": "SEC-LAB",
       "licenses": [
@@ -1071,7 +1071,7 @@
     },
     {
       "name": "SEC-LAB-Setup",
-      "version": "1.0.0-rc.1",
+      "version": "1.0.0-rc.2",
       "type": "application",
       "bom-ref": "Setup",
       "licenses": [

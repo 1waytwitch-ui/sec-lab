@@ -75,7 +75,7 @@ partial class PanelWindow:Window {
    Icon.Freeze();
   }
   Loaded+=(s,e)=>{
-   var tray=new System.Windows.Forms.NotifyIcon{Icon=System.Drawing.Icon.ExtractAssociatedIcon(Store.Exe),Text="SEC LAB 1.0.0",Visible=true};
+   var tray=new System.Windows.Forms.NotifyIcon{Icon=System.Drawing.Icon.ExtractAssociatedIcon(Store.Exe),Text="SEC LAB 1.0.0 RC.2",Visible=true};
    tray.DoubleClick+=(o,a)=>{WindowState=WindowState.Normal;Activate();};
    Closed+=(o,a)=>{tray.Visible=false;tray.Icon.Dispose();tray.Dispose();};
   };
@@ -84,9 +84,9 @@ partial class PanelWindow:Window {
   var root=new DockPanel();Content=root;
   var side=new StackPanel{Width=250,Background=ColorOf("#0D1D28")};
   var scroll=new ScrollViewer{Content=side,VerticalScrollBarVisibility=ScrollBarVisibility.Auto};DockPanel.SetDock(scroll,Dock.Left);root.Children.Add(scroll);
-  var logo=Label("◈   SEC LAB    /    "+Engine.Version,20,mint);logo.Margin=new Thickness(18,26,0,26);logo.FontWeight=FontWeights.Bold;side.Children.Add(logo);
+  var logo=Label("◈   SEC LAB    /    "+Engine.Version,16,mint);logo.Margin=new Thickness(18,26,0,26);logo.FontWeight=FontWeights.Bold;side.Children.Add(logo);
   for(int i=0;i<nav.Length;i++){
-   int k=i;var b=Btn(nav[i],()=>{page=k;selection=-1;query.Clear();filter.SelectedIndex=0;Render();});
+   int k=i;var b=Btn(nav[i],()=>{page=k;selection=-1;findingFilter=-1;findingPage=0;query.Clear();filter.SelectedIndex=0;Render();});
    b.HorizontalContentAlignment=HorizontalAlignment.Left;b.Margin=new Thickness(8,1,8,1);tabs.Add(b);side.Children.Add(b);
   }
   var main=new DockPanel{Margin=new Thickness(25,20,25,18)};root.Children.Add(main);
@@ -109,7 +109,7 @@ partial class PanelWindow:Window {
   query.ToolTip="Rechercher dans les titres et les preuves";query.Background=card;query.Foreground=ink;query.CaretBrush=mint;query.BorderThickness=new Thickness(0);
   var hint=Label("Rechercher    ",14,muted);DockPanel.SetDock(hint,Dock.Left);tools.Children.Add(hint);tools.Children.Add(query);
   main.Children.Add(viewport=new ScrollViewer{Content=body,VerticalScrollBarVisibility=ScrollBarVisibility.Auto});
-  query.TextChanged+=(s,e)=>Render();filter.SelectionChanged+=(s,e)=>Render();
+  query.TextChanged+=(s,e)=>{findingPage=0;Render();};filter.SelectionChanged+=(s,e)=>{findingPage=0;Render();};
   clock.Tick+=(s,e)=>{
    if(current!=null&&current.IsCancellationRequested)status.Text="Arrêt du relevé en cours…";else if(busy)status.Text=(updating?"Téléchargement et indexation · "+Engine.Stage+" · ":"Collecte en cours   /   ")+(int)watch.Elapsed.TotalSeconds+" s";
    else if(monitor&&DateTime.UtcNow>=next)Run(false,true);
@@ -117,13 +117,14 @@ partial class PanelWindow:Window {
   Closing+=(s,e)=>{StopMonitor();if(current!=null){closingAfterStop=true;e.Cancel=true;return;}if(busy){status.Text="Collecte en cours, fermeture après la fin de la mesure.";e.Cancel=true;}};
   Reload();
  }
- public void Reload(){selection=-1;
+ public void Reload(){selection=-1;findingFilter=-1;findingPage=0;
   files=Store.History("audit").ToArray();r=null;notice="";
   try{decisions=Store.Decisions();}catch{notice="Décisions illisibles. Enregistrement suspendu.";decisions=null;}
   foreach(var p in files){try{r=Store.Read(p);break;}catch{notice="Rapport illisible. Dernière référence lisible affichée si disponible.";}}
   Render();
  }
  public void CheckPages(){
+ TestFindingButtons();
  if(!DecisionLabel(DecisionValue("Reporté",DateTime.Today,"Revoir")).StartsWith("À réévaluer"))throw new InvalidDataException();
  try{DecisionValue("Note",DateTime.Today,"token=exemple");throw new Exception();}catch(InvalidDataException){}
  try{DecisionValue("Note",DateTime.Today.AddDays(-1),"");throw new Exception();}catch(InvalidDataException){}if(r==null)throw new InvalidDataException("Rapport");
@@ -131,6 +132,10 @@ partial class PanelWindow:Window {
  for(int c=0;c<=10;c++){
   var button=body.Children.OfType<System.Windows.Controls.Primitives.UniformGrid>().SelectMany(g=>g.Children.OfType<Button>()).Single(b=>Equals(b.Tag,c));
   button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+  if((c==8||c==9)&&r.Findings!=null){
+   if(page!=2||findingFilter!=c-8||visibleRows!=r.Findings.Where(x=>ReviewIndex.ValidId(x.Id)).GroupBy(x=>x.Id).Count(g=>ReviewIndex.Bucket(g)==c-8))throw new Exception("Compteur CVE");
+   page=0;findingFilter=-1;Render();continue;
+  }
   if(selection!=c||visibleRows!=r.Rows.Count(row=>Shows(row,c)))throw new Exception("Compteur "+c);Choose(c);
  }
  foreach(Topic t in Enum.GetValues(typeof(Topic))){if(t==Topic.Review)continue;var test=new Scenario(t,false);try{test.Apply(t,false);throw new Exception("Confirmation");}catch(InvalidOperationException){}try{test.Apply(Topic.Review,true);throw new Exception("Type");}catch(InvalidOperationException){}test.Apply(t,true);if(!test.Value)throw new Exception();test.Restore();if(test.Value)throw new Exception();}for(page=0;page<nav.Length;page++){Render();UpdateLayout();}page=0;foreach(int i in new[]{1,2,3,4,0})filter.SelectedIndex=i;
@@ -170,7 +175,8 @@ partial class PanelWindow:Window {
  }
  void Fold(string title,string detail,Brush color,StackPanel extra=null){
   var block=new StackPanel();
-  var box=new Expander{Header=Label(title,15,color),Background=card,Foreground=ink,Padding=new Thickness(10),Margin=new Thickness(0,2,7,3),Content=block};
+  var header=Label(title,15,color);header.MaxWidth=Math.Max(280,ActualWidth-370);
+  var box=new Expander{Header=header,Background=card,Foreground=ink,Padding=new Thickness(10),Margin=new Thickness(0,2,7,3),Content=block};
   box.Expanded+=(sender,evt)=>{if(block.Children.Count==0){block.Children.Add(Label(detail,14,ink));if(extra!=null)block.Children.Add(extra);}};
   body.Children.Add(box);
  }
@@ -293,7 +299,7 @@ partial class PanelWindow:Window {
    Card("Collecteur privilégié","Bloqué · aucun binaire signé approuvé ni canal authentifié. Aucune élévation. Les accès refusés restent indéterminés.");
    body.Children.Add(Btn("Créer un raccourci sur le Bureau",()=>{
     try{
-     var path=System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),"SEC LAB 1.0.0.lnk");
+     var path=System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),"SEC LAB 1.0.0 RC.2.lnk");
      Store.Check(path);
      if(System.IO.File.Exists(path))throw new System.IO.IOException();
      var t=Type.GetTypeFromProgID("WScript.Shell",true);
@@ -317,6 +323,7 @@ partial class PanelWindow:Window {
    body.Children.Add(Btn(monitor?"Arrêter la surveillance":"Démarrer la surveillance",ToggleMonitor));
    Add("Relevés complets pendant cette session. Les variations ne prouvent pas une menace. Les événements brefs peuvent échapper au suivi.");
   }
+  if(page==2&&r!=null&&r.Findings!=null&&filter.SelectedIndex!=4){DrawFindings();return;}
   if(page==2)Add("Les produits sans règle exploitable restent à vérifier. Dépliez les lignes pour consulter les preuves.");
   if(page==9){
    body.Children.Add(Btn("Consulter une archive V2.2 ou V2.3",()=>{
@@ -375,62 +382,3 @@ partial class PanelWindow:Window {
  Brush sideBrush(){return Brushes.Transparent;}
  bool Unknown(Row x){return x.State!=null&&(x.State.Contains("refus")||x.State.Contains("vérifié")||x.State.Contains("Erreur"));}
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

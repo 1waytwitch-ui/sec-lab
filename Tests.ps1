@@ -131,3 +131,109 @@ if((Compare-Package '7-zip:7-zip' 'MSI' '7-Zip 26.01 (x64)' '25.01') -ne 'Confli
  if((Get-Identity 'FFmpeg' 'Gyan') -ne 'ffmpeg:ffmpeg' -or (Get-Identity 'FFmpeg' 'Autre')){throw 'FFmpeg'}
 }
 'OK distinction paquet Visual C++ / composant, WSL et FFmpeg'
+
+Add-Type -Path (Resolve-Path Review.cs).Path
+& {
+ $board=[ReviewIndex]::new()
+ $id='CVE-2024-43590'
+ # Synthetic file resources. No host files are inspected by these cases.
+ foreach($case in @(
+  'x86|9|WinSxS|msvcr90.dll|9.0.30729.9635|9.0.30729.6161|1|2',
+  'x64|10|System32|msvcr100.dll|10.0.40219.325|10.0.40219|3|1',
+  'x86|11|SysWOW64|msvcr110.dll|11.0.51106.1|11.0.61030|3|1',
+  'x64|11|System32|msvcr110.dll|11.0.60610.1|11.0.61030|3|1',
+  'x64|12|System32|msvcr120.dll|12.0.40664.0|12.0.30501|3|1',
+  'x86|14|SysWOW64|vcruntime140.dll|14.44.35211.0|14.44.35211|1|2',
+  'x64|14|System32|vcruntime140.dll|14.50.35719.0|14.50.35719|1|2'
+ )){
+  $cpu,$major,$origin,$file,$actual,$pkg,$rank,$status=$case.Split('|')
+  $board.Observe($cpu,[int]$major,$origin,$file,$cpu,$actual)
+  $board.Visual($cpu,$pkg,[int]$rank,'Test')
+  $board.Visual($cpu,$pkg,[int]$rank,'Test')
+  $entries=@($board.List()|Where-Object {$_.Id -eq $id -and $_.Product -eq "Visual C++ $cpu · paquet $pkg"})
+  if($entries.Count -ne 1 -or $entries[0].Status -ne [int]$status -or !$entries[0].Evidence.Contains($actual)){throw "VC $case"}
+ }
+ if($board.Evidence(14,'x86').Contains('14.50') -or $board.Evidence(11,'x64').Contains('51106')){throw 'Architecture'}
+ if(@($board.List()|Where-Object Status -eq 6).Count -ne 1 -or @($board.List()|Where-Object Status -eq 5).Count -ne 5){throw 'Support ou révision publiée'}
+ if([ReviewIndex]::Bucket([Finding[]]@($board.List()|Where-Object Id -eq $id)) -ne 1){throw 'Ancien paquet masqué'}
+ $missing=[ReviewIndex]::new()
+ $missing.Visual('x64','14.40.33816',1,'Test')
+ if($missing.List()[0].Status -ne 4){throw 'Absence interprétée'}
+ $mixed=[ReviewIndex]::new()
+ $mixed.Observe('x86',14,'System32','test.dll','x64','14.50.35719')
+ $mixed.Visual('x86','14.50.35719',1,'Test')
+ if($mixed.List()[0].Status -ne 4){throw 'PE incohérent'}
+ $mixed.Observe('x64',14,'System32','vcruntime140.dll','x64','14.50.35719')
+ $mixed.Observe('x64',14,'WinSxS','vcruntime140.dll','x64','14.30.0')
+ $mixed.Visual('x64','14.50.35719',1,'Test')
+ if(@($mixed.List()|Where-Object Status -ne 4).Count){throw 'Copies divergentes'}
+ if([ReviewIndex]::Url('CVE-2024-43590?x') -or ![ReviewIndex]::Url($id)){throw 'URL'}
+ foreach($arch in 'x86','x64'){
+  $bytes=New-Object byte[] 96
+  $bytes[0]=77;$bytes[1]=90;$bytes[60]=64;$bytes[64]=80;$bytes[65]=69
+  if($arch -eq 'x86'){$bytes[68]=76;$bytes[69]=1}else{$bytes[68]=100;$bytes[69]=134}
+  if([ReviewIndex]::Machine([IO.MemoryStream]::new($bytes)) -ne $arch){throw 'Machine PE'}
+ }
+ 'OK Visual C++ 2008-2013, v14, PE x86/x64, limites, copies, dédoublonnage'
+}
+& {
+ function Read-Catalog {}
+ function Connect-Bundles {}
+ function Set-ParentLinks {}
+ function Get-VerifiedInstall {}
+ function Fingerprint($v){$v}
+ function Note($k,$v){}
+ function Risk($level,$title){$script:testRisk[$title]=$true}
+ $script:software=@{};$script:covered=@{};$script:testRisk=@{}
+ $rcBoard=[ReviewIndex]::new();$index=@{};$kevIds=@{};$historyIndex=$null
+ $vc='microsoft:visual_c\+\+_redistributable'
+ $index[$vc]=@([pscustomobject]@{id='CVE-2024-43590';lo='10.0.0';loEq=$true;hi='14.40.33816';hiEq=$false;arch='*';edition='*';exact='*';os='*';conditional=$false})
+ foreach($v in '12.0.30501','12.0.40664'){
+  Add-Software "Microsoft Visual C++ 2013 Redistributable (x64) - $v" "$v.0" 'Microsoft Corporation' $v
+ }
+ Add-Software 'Produit de test' '?' 'Inconnu' 'autre'
+ $rcBoard.Observe('x64',12,'System32','msvcr120.dll','x64','12.0.40664.0')
+ Show-Coverage
+ if($script:testRisk.Count -ne 1 -or @($rcBoard.List()|Where-Object Status -eq 1).Count -ne 2 -or @($rcBoard.List()|Where-Object Status -eq 3).Count -ne 1){throw 'Agrégation du rapport'}
+ 'OK intégration NVD et produits sans règle'
+}
+
+& {
+ $board=[ReviewIndex]::new()
+ foreach($i in 10000..17599){$board.Add("CVE-2000-$i",2,'Exemple','hors plage','preuve locale','n.d.','n.d.','vérifier')}
+ $board.Observe('x86',14,'SysWOW64','msvcp140.dll','x86','14.30.0.0')
+ $board.Visual('x86','14.44.35211',1,'Test')
+ if($board.Truncated -or $board.List().Count -ne 7601 -or @($board.List()|Where-Object Status -eq 4).Count -ne 1){throw 'Grande référence'}
+ $board.Add('CVE-2000-9999',2,'Exemple',('x'*5500001),'preuve','n.d.','n.d.','test')
+ $board.Add('CVE-2000-9998',1,'Exemple','piste','preuve','n.d.','n.d.','test')
+ if(!$board.Truncated -or $board.List()[0].Status -ne 1){throw 'Priorité des cas ouverts'}
+ 'OK volume et conservation des alertes après limite des exclusions'
+}
+
+& {
+ . ([scriptblock]::Create((Get-Content Catalogues.ps1 -Raw -Encoding UTF8)))
+ foreach($family in 'Git','TeamViewer','Node.js','7-Zip'){
+  $raw=@($rules|Where-Object {$_.StartsWith($family+'|')})[0]
+  $rule=Parse-Rule $raw
+  if((Verdict $rule $family $rule[2] $false) -ne 'Potentielle'){throw "Contexte $family"}
+  if((Verdict $rule $family '?' $true) -ne 'Non vérifié'){throw "Version $family"}
+ }
+ 'OK autres familles · Git, TeamViewer, Node.js, 7-Zip'
+}
+
+if(![ReviewIndex]::Matches('1.2.3','1.2.3.0','x64','x64') -or [ReviewIndex]::Matches('1.2.3','1.2.3.1','x64','x64') -or [ReviewIndex]::Matches('1.2.3','1.2.3','x64','x86')){throw 'Fichier contradictoire'}
+& {
+ $rcBoard=[ReviewIndex]::new()
+ $entry=[pscustomobject]@{PSChildName='{00000000-0000-0000-0000-000000000000}'}
+ $entry|Add-Member ScriptMethod GetValue {1}
+ $unmapped=[pscustomobject]@{key=[System.Management.Automation.Internal.AutomationNull]::Value}
+ Compare-LocalFiles $unmapped $entry
+ 'OK produit sans identité'
+ $item=[pscustomobject]@{disk='';disputed=$false;label='Test';key='nodejs:node.js';version='999.0.0';arch='x64'}
+ if($env:USERNAME -like 'WDAGUtilityAccount*'){
+  Compare-LocalFiles $item $entry
+  if(!$item.disputed -or $item.disk -notlike '*MSI déclaré*'){throw 'Entrée résiduelle'}
+  'OK entrée MSI sans concordance'
+ }
+}
+'OK versions commerciales, fichier et PE'

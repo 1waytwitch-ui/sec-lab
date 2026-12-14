@@ -1,4 +1,4 @@
-﻿# Comprendre ma note · SEC LAB 1.0.0 RC
+# Comprendre ma note · SEC LAB 1.0.0 RC
 
 L’indice SL-1 résume les écarts observés au moment de l’audit. Il ne prédit aucune probabilité d’incident. Un appareil peut être compromis malgré une bonne note. La méthode et ses seuils sont des choix pédagogiques sans calibration statistique indépendante.
 
@@ -44,3 +44,7 @@ Sans preuve de mesure dans chacun des cinq domaines ou avec confiance insuffisan
 Le rapport local protégé par DPAPI conserve la note et les explications au moment du relevé. L’export HTML privé les reproduit en clair. Le partage agrégé exclut le détail de la note. La comparaison porte seulement sur le dernier relevé lisible parmi les quatre précédents et exige deux notes calculées, la même méthode et une empreinte identique des contrôles, de leur disponibilité, des empreintes d’inventaire, des effectifs de couverture et d’identification, de l’état du différentiel et de la confiance. Un seul changement peut suspendre la comparaison. Les fichiers de décision ne participent jamais au calcul.
 
 La méthode est implémentée dans Score.cs. Exécuter ScoreTests.ps1 dans une nouvelle session Windows PowerShell 5.1 depuis les sources. Ces tests compilent uniquement le calcul et ses structures de données en mémoire. Ils ne lancent ni audit ni surveillance.
+
+## RC.2
+
+Une même CVE est comptée une fois dans les filtres. Un cas ouvert reste visible même si une autre copie est écartée. Les observations complémentaires ne créent pas de pénalité supplémentaire dans SL-1. La confiance reste distincte. Une collecte absente ou tronquée limite les conclusions. Les anciens rapports nécessitent un nouvel audit volontaire pour remplir les fiches.

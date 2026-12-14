@@ -34,6 +34,8 @@ public class Report {
  public string Version;
  public bool Monitor;
  public int Risks {get{return Rows.Count(r=>r.Level<4);}}
+ public Finding[] Findings;
+ public bool Incomplete;
  public string Coverage {get{return Measured+" / "+(Measured+Unknown);}}
  public string CVE {get{return Covered+" / "+Total;}}
  public string Share(){return Store.Json.Serialize(new{Version,Measured,Unknown,Covered,Total,Risks});}
@@ -42,6 +44,7 @@ public class Report {
   b.Append(System.Net.WebUtility.HtmlEncode(Stamp+" · "+Risks+" constats · collectes "+Coverage+" · CVE partielle "+CVE));
   if(Score!=null)b.Append("<pre>"+System.Net.WebUtility.HtmlEncode(Score.Heading+"\n"+Score.Message+"\n"+Score.Explanation)+"</pre>");
   foreach(var r in Rows)b.Append("<details><summary>"+System.Net.WebUtility.HtmlEncode(r.Title+" · "+r.Category+" · "+r.State)+"</summary><pre>"+System.Net.WebUtility.HtmlEncode(r.Detail)+"</pre></details>");
+  if(Findings!=null)foreach(var x in Findings)b.Append("<details><summary>"+System.Net.WebUtility.HtmlEncode(x.Id+" · "+x.Product+" · "+Finding.Labels[x.Status])+"</summary><pre>"+System.Net.WebUtility.HtmlEncode(x.Describe() )+"</pre>"+(ReviewIndex.ValidId(x.Id)?"<a target=\"_blank\" rel=\"noreferrer noopener\" href=\""+ReviewIndex.Url(x.Id)+"\">Fiche officielle CVE</a>":"")+"</details>");
   return b.ToString()+"</html>";
  }
 }
@@ -50,7 +53,7 @@ static class Store {
  public static readonly string Root=Path.GetDirectoryName(Exe);
  public static readonly string Local=Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
  public static string Data,Cache;
- public static JavaScriptSerializer Json{get{return new JavaScriptSerializer{MaxJsonLength=8000000,RecursionLimit=20};}}
+ public static JavaScriptSerializer Json{get{return new JavaScriptSerializer{MaxJsonLength=12000000,RecursionLimit=20};}}
  static byte[] entropy=Encoding.UTF8.GetBytes("SEC LAB reports 3");
  public static void Check(string p){
   if(p.Length<3||!Path.IsPathRooted(p)||p.StartsWith(@"\\")||p.Substring(3).Contains(":")||Path.GetFullPath(p)!=p)throw new IOException();
@@ -107,6 +110,7 @@ static class Store {
  public static Report Read(string p){
   var r=Json.Deserialize<Report>(Load(p));
   if(r==null||r.Rows==null||r.Rows.Length>5000||r.Rows.Any(x=>x==null||x.Module<0||x.Module>10||x.Level<0||x.Level>4||x.Title==null)||r.Covered<0||r.Unknown<0||r.Total<r.Covered||r.Measured<0)throw new InvalidDataException();
+  if(r.Findings!=null&&(r.Findings.Length>24000||r.Findings.Any(x=>x==null||x.Status<0||x.Status>=Finding.Labels.Length||String.IsNullOrEmpty(x.Product)||x.Severity==null||(!String.IsNullOrEmpty(x.Id)&&!ReviewIndex.ValidId(x.Id)))))throw new InvalidDataException();
   return r;
  }
  public static Dictionary<string,string> Reviews(){
@@ -125,7 +129,7 @@ static class Store {
  }
 }
 static class Engine {
- public const string Version="1.0.0";
+ public const string Version="1.0.0 RC.2";
  public static volatile string Stage="";
  public static string Run(bool refresh){
   if(!refresh)return Invoke(false);
@@ -137,10 +141,11 @@ static class Engine {
    }finally{Stage="";gate.ReleaseMutex();}
   }
  }
- static string Invoke(bool refresh,System.Threading.CancellationToken token=default(System.Threading.CancellationToken)){
+ static string Invoke(bool refresh,System.Threading.CancellationToken token=default(System.Threading.CancellationToken),ReviewIndex board=null){
   using(var stream=Assembly.GetExecutingAssembly().GetManifestResourceStream("Engine"))
   using(var reader=new StreamReader(stream,Encoding.UTF8))
   using(var ps=PowerShell.Create()){
+   ps.Runspace.SessionStateProxy.SetVariable("rcBoard",board);
    ps.Runspace.SessionStateProxy.SetVariable("reportStage",new Action<string>(s=>Stage=s));
    ps.Runspace.SessionStateProxy.SetVariable("historyIndex",new HistoryIndex(Store.Cache));
    ps.Runspace.SessionStateProxy.SetVariable("identityReviews",Store.Reviews());
@@ -163,8 +168,16 @@ static class Engine {
    if(data.Count!=1)throw new InvalidDataException("Sortie moteur "+data.Count);
    return data[0].ToString(); }
  public static Report Audit(bool monitor,System.Threading.CancellationToken token=default(System.Threading.CancellationToken)){
-  var r=Store.Json.Deserialize<Report>(Invoke(false,token));r.Version=Version;r.Monitor=monitor;
+  var board=new ReviewIndex();
+  var r=Store.Json.Deserialize<Report>(Invoke(false,token,board));r.Version=Version;r.Monitor=monitor;
+  token.ThrowIfCancellationRequested();
   var rows=r.Rows.ToList();
+  r.Findings=board.List();r.Incomplete=board.Truncated;
+  if(r.Incomplete)foreach(var f in r.Findings.Where(x=>x.Status==2)){
+   f.Status=4;f.Reason="Examen incomplet · "+f.Reason;
+  }
+  r.Potential=r.Findings.Where(x=>ReviewIndex.ValidId(x.Id)).GroupBy(x=>x.Id).Count(g=>ReviewIndex.Bucket(g)==1);
+  if(board.Truncated)rows.Add(new Row{Title="Détail CVE incomplet",Detail="Limite du relevé atteinte. Compteurs partiels, aucune exclusion globale.",Level=4,Module=2,State="Non vérifié"});
   var activity=ProcessHistory.Collect();rows.Add(activity);if(activity.State=="Mesuré")r.Measured++;else r.Unknown++;
   foreach(var item in rows){
    item.Category=SecurityScore.Potential(item)?"Vulnérabilité potentielle":item.Title.StartsWith("Fin de support")?"Fin de support":item.Level<4||item.State=="Non conforme"?"Configuration à vérifier":item.State=="Erreur de collecte"||item.State=="Accès refusé"?"Collecte indisponible":"Observation";
@@ -187,9 +200,10 @@ static class Engine {
    }catch{rows.Add(new Row{Title="Référence illisible",Detail="Comparaison suspendue",Level=4,Module=3});}
   }
   r.Rows=rows.ToArray();
-  r.Score=SecurityScore.Evaluate(r,reference);
+  r.Score=SecurityScore.Evaluate(r,reference!=null&&reference.Findings!=null?reference:null);
   token.ThrowIfCancellationRequested();
-  Store.Save(Store.Name("audit"),Store.Json.Serialize(r));
+  var json=Store.Json.Serialize(r);token.ThrowIfCancellationRequested();
+  Store.Save(Store.Name("audit"),json);
   return r;
  }
  public static IEnumerable<string> Compare(Report a,Report b){
@@ -204,41 +218,3 @@ static class Engine {
   foreach(var x in b.Rows.Where(i=>i.Level<4&&!a.Rows.Any(y=>y.Level<4&&y.Title==i.Title)))yield return "Nouveau constat · "+x.Title;
  }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

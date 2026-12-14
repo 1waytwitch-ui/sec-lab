@@ -21,7 +21,7 @@
 <main id="principal">
 <div class="hero"><div class="wrap split">
 <div class="intro">
-<p class="eyebrow"><span class="led"></span> 1.0.0 &nbsp;/&nbsp; Release Candidate</p>
+<p class="eyebrow"><span class="led"></span> 1.0.0 &nbsp;/&nbsp; Release Candidate 2</p>
 <h1>La sécurité de<br>votre PC, <em>à la loupe.</em></h1>
 <p class="lead">Repérez les protections Windows désactivées et les logiciels à vérifier. SEC LAB classe les priorités sur votre ordinateur, sans transmettre son inventaire.</p>
 <div class="actions"><a class="button" href="#telechargements">Obtenir SEC LAB &nbsp; ↓</a><a class="textlink" href="#indice">Comprendre l’indice ↘</a></div>
@@ -67,11 +67,11 @@
 <h2>SEC LAB 1.0.0 <span class="rc">RC</span></h2>
 <p class="measure">Édition d’évaluation non signée, destinée aux essais en environnement isolé. Vérifiez la provenance et les empreintes avant toute exécution. La diffusion publique reste soumise à validation.</p>
 <div class="artifacts">
-<div class="artifact"><div><h3>Version portable</h3><p>Extraire le ZIP complet. Utiliser <code>--portable</code> pour stocker les données près du programme.</p></div><a download href="https://github.com/1waytwitch-ui/sec-lab/releases/download/v1.0.0-rc.1/SEC-LAB-Portable-1.0.0.zip">Portable .zip ↓</a></div>
-<div class="artifact"><div><h3>Installateur Windows</h3><p>Installe le programme et LICENSE pour l’utilisateur courant après confirmation.</p></div><a download href="https://github.com/1waytwitch-ui/sec-lab/releases/download/v1.0.0-rc.1/SEC-LAB-Setup-1.0.0.exe">Setup .exe ↓</a></div>
-<div class="artifact"><div><h3>Code source</h3><p>Examiner le moteur, les tests et les scripts de compilation. Code source sous licence MIT.</p></div><a download href="https://github.com/1waytwitch-ui/sec-lab/releases/download/v1.0.0-rc.1/SEC-LAB-Sources-1.0.0.zip">Sources .zip ↓</a></div></div>
-<div class="actions"><a class="button" href="https://github.com/1waytwitch-ui/sec-lab/releases/download/v1.0.0-rc.1/SHA256SUMS.txt" download>Empreintes SHA-256 ↓</a><a class="textlink" href="https://github.com/1waytwitch-ui/sec-lab">Documentation du dépôt ↗</a></div>
-<p class="sub">Liens prévus pour la publication GitHub v1.0.0-rc.1. Les fichiers peuvent être indisponibles avant validation.</p></section>
+<div class="artifact"><div><h3>Version portable</h3><p>Extraire le ZIP complet. Utiliser <code>--portable</code> pour stocker les données près du programme.</p></div><a download href="https://github.com/1waytwitch-ui/sec-lab/releases/download/v1.0.0-rc.2/SEC-LAB-Portable-1.0.0.zip">Portable .zip ↓</a></div>
+<div class="artifact"><div><h3>Installateur Windows</h3><p>Installe le programme et LICENSE pour l’utilisateur courant après confirmation.</p></div><a download href="https://github.com/1waytwitch-ui/sec-lab/releases/download/v1.0.0-rc.2/SEC-LAB-Setup-1.0.0.exe">Setup .exe ↓</a></div>
+<div class="artifact"><div><h3>Code source</h3><p>Examiner le moteur, les tests et les scripts de compilation. Code source sous licence MIT.</p></div><a download href="https://github.com/1waytwitch-ui/sec-lab/releases/download/v1.0.0-rc.2/SEC-LAB-Sources-1.0.0.zip">Sources .zip ↓</a></div></div>
+<div class="actions"><a class="button" href="https://github.com/1waytwitch-ui/sec-lab/releases/download/v1.0.0-rc.2/SHA256SUMS.txt" download>Empreintes SHA-256 ↓</a><a class="textlink" href="https://github.com/1waytwitch-ui/sec-lab">Documentation du dépôt ↗</a></div>
+<p class="sub">Les quatre compteurs de la page Vulnérabilités filtrent les CVE confirmées, à vérifier ou écartées et les produits non évalués. Dépliez les détails pour copier le lien officiel. Le rapport HTML propose aussi un lien direct. Pour Visual C++, comparez séparément le paquet déclaré et les copies de DLL observées par architecture. Une version seule ne confirme aucune CVE.</p><p class="sub">Liens prévus pour la publication GitHub v1.0.0-rc.2. Les fichiers peuvent être indisponibles avant validation.</p></section>
 <section class="wrap cut split" id="verification">
 <div><p class="kicker">04 &nbsp; / &nbsp; Vérification</p><h2>Avant de lancer.</h2>
 <p>Dans le dossier de téléchargement, utilisez Windows PowerShell et comparez la valeur <code>Hash</code> à celle du manifeste obtenu par un canal de confiance distinct. En cas d’écart, suspendez l’essai.</p>
@@ -107,7 +107,7 @@ Get-AuthenticodeSignature .\SEC-LAB-Setup-1.0.0.exe
 <div><p class="kicker">06 &nbsp; / &nbsp; Recette</p>
 <h2>Résultats et limites.</h2><ul id="tests"></ul>
 <p>La reproductibilité binaire reste à démontrer. La couverture CVE demeure partielle. Les conditions d’installation, versions corrigées et dépendances peuvent nécessiter une vérification manuelle. L’audit interne ne vaut pas expertise indépendante.</p>
-<a class="textlink" href="docs/Bilan.md">Consulter le bilan des tests ↗</a><p><a href="docs/Audit.md">Audit interne</a> · <a href="docs/SBOM.cdx.json">SBOM</a> · <a href="https://github.com/1waytwitch-ui/sec-lab/releases/download/v1.0.0-rc.1/Provenance.json">Provenance prévue</a> · <a href="docs/Publication.md">Vérification antivirus</a></p></div>
+<a class="textlink" href="docs/Bilan.md">Consulter le bilan des tests ↗</a><p><a href="docs/Audit.md">Audit interne</a> · <a href="docs/SBOM.cdx.json">SBOM</a> · <a href="https://github.com/1waytwitch-ui/sec-lab/releases/download/v1.0.0-rc.2/Provenance.json">Provenance prévue</a> · <a href="docs/Publication.md">Vérification antivirus</a></p></div>
 <div><h3>Questions fréquentes</h3>
 <details><summary>Une CVE signifie-t-elle une intrusion&nbsp;?</summary><p>Non. Une CVE décrit une vulnérabilité. Vérifiez si la version et la configuration installées sont concernées. L’exploitation sur un poste demande des preuves distinctes.</p></details>
 <details><summary>Que faire avant une opération sensible&nbsp;?</summary><p>Examinez les alertes prioritaires et les contrôles manquants. En cas de doute sérieux, privilégiez un environnement mieux vérifié. SEC LAB ne demande jamais votre phrase de récupération, vos mots de passe ou vos clés privées.</p></details>

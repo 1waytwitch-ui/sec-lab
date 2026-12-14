@@ -1,4 +1,4 @@
-﻿# Lire la couverture des vulnérabilités
+# Lire la couverture des vulnérabilités
 
 SEC LAB compte les couples produit et version distincts de l’inventaire du registre. Plusieurs architectures ou éditions peuvent former des lignes distinctes. Les paquets AppX et MSIX recensés séparément ne modifient pas ce dénominateur. Un audit du registre ne détecte pas exhaustivement les copies portables ou les bibliothèques embarquées.
 
@@ -23,3 +23,13 @@ SEC LAB compte les couples produit et version distincts de l’inventaire du reg
 L’historique NVD local est filtré par famille et complété par des fiches et des changements récents. CVE.org, les bulletins éditeurs, CISA KEV et EPSS apportent des éléments de contexte suivant leur disponibilité. Les échantillons GHSA et OSV et l’index mensuel MSRC ne constituent pas une recherche exhaustive dans chaque écosystème. Consulter dans le rapport la date de chaque source et les démarches proposées pour chaque cas non évalué.
 
 Les tests hors ligne dans Tests.ps1 comprennent des identités synthétiques, des conflits de version et de branche, les contextes et les bornes. Aucun inventaire privé n’est nécessaire à ces tests.
+
+## RC.2
+
+Le registre décrit les paquets. Les ressources de version et l’en-tête PE des DLL ciblées dans System32, SysWOW64 et les répertoires CRT de WinSxS renseignent sur les fichiers x86 et x64. La recherche est bornée et ne couvre pas toutes les copies privées. Une DLL plus récente ne suffit jamais à innocenter les autres copies.
+
+La règle locale de [CVE-2024-43590](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-43590) vise l’installateur. La [fiche Microsoft](https://www.cve.org/CVERecord?id=CVE-2024-43590) indique une plage de 10.0.0 inclus à 14.40.33816 exclu. Ne pas appliquer ce seuil aux DLL. Une exclusion vaut pour le périmètre examiné. Les avis de [fin de support](https://learn.microsoft.com/en-us/lifecycle/faq/visual-c-faq) et de [mise à jour](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist/) sont distincts et les repères locaux peuvent vieillir. Aucun contrôle indépendant ni validation de toutes les configurations.
+
+Une même CVE est comptée une fois dans les filtres. Un cas ouvert reste visible même si une autre copie est écartée. Les observations complémentaires ne créent pas de pénalité supplémentaire dans SL-1. La confiance reste distincte. Une collecte absente ou tronquée limite les conclusions. Les anciens rapports nécessitent un nouvel audit volontaire pour remplir les fiches.
+
+Pour 7-Zip, Firefox, Thunderbird, Node.js, VLC et TeamViewer, le contrôle cible les chemins usuels sous Program Files et les DLL voisines. Un indicateur MSI du registre ne valide pas le paquet. Une signature vérifiée hors ligne ne démontre ni utilisation ni correction. Les dossiers personnalisés peuvent échapper au contrôle.
