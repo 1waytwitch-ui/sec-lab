@@ -1,0 +1,26 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="350" viewBox="0 0 1200 350">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#2dd4bf" stroke-opacity=".06"/>
+    </pattern>
+    <linearGradient id="bg">
+      <stop stop-color="#0b121a"/>
+      <stop offset="1" stop-color="#14252e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="350" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="350" rx="18" fill="url(#grid)"/>
+  <g transform="translate(550 25)">
+    <path d="M50 0L94 17V51Q94 82 50 105Q6 82 6 51V17Z"
+      fill="#0d9488" fill-opacity=".12" stroke="#2dd4bf" stroke-width="3"/>
+    <path d="M28 52L44 68L73 36" fill="none"
+      stroke="#2dd4bf" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">
+    <text x="600" y="188" fill="#f1f5f9" font-size="54" font-weight="700" letter-spacing="12">SEC LAB</text>
+    <text x="600" y="225" fill="#2dd4bf" font-size="21">Windows Security &amp; Vulnerability Intelligence</text>
+    <text x="600" y="266" fill="#f1f5f9" font-size="25" font-weight="600">Don't trust. Verify.</text>
+    <text x="600" y="302" fill="#94a3b8" font-size="16">Your machine. Your data. Your decisions.</text>
+    <text x="600" y="330" fill="#64748b" font-size="12">Engineered by Pigeon chanceux</text>
+  </g>
+</svg>
